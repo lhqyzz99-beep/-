@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>星河之礼 · 星河冬夜 V10 · 雪夜山居</title><style>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>星河之礼 · 星河冬夜 V11 · 星河流光</title><style>
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#030612;color:#f4e8d3;font-family:system-ui,-apple-system,sans-serif}canvas{position:fixed;inset:0;width:100%;height:100%}#entry{position:fixed;inset:0;display:grid;place-content:center;text-align:center;background:radial-gradient(ellipse at center,#16243b70,transparent 70%);padding:24px}h1{font:italic 42px Georgia,serif;margin:20px 0;letter-spacing:3px}small{letter-spacing:4px;color:#d5c6aa}button{font:inherit;color:#f8e7c7;border:1px solid #b9a585;border-radius:40px;background:#16223cbb;padding:13px 24px;cursor:pointer}#symbol{font-size:78px;color:#f2d29a;text-shadow:0 0 38px #ecb873;margin:28px}#status{position:fixed;left:12px;top:max(15px,env(safe-area-inset-top));font-size:11px;color:#d9e8ff;background:#101a2ac9;border-radius:12px;padding:8px 12px;display:none;max-width:66vw}#video{position:fixed;right:12px;top:max(15px,env(safe-area-inset-top));width:85px;border:1px solid #d9e8ff55;border-radius:12px;transform:scaleX(-1);display:none;object-fit:cover}#bottom{position:fixed;bottom:max(22px,env(safe-area-inset-bottom));left:0;right:0;text-align:center;pointer-events:none;display:none;padding:12px}#bottom strong{font:italic 30px Georgia,serif;text-shadow:0 0 20px #accbff}#bottom p{font-size:11px;color:#aebdd4;line-height:1.7}#stop{position:fixed;right:12px;bottom:max(12px,env(safe-area-inset-bottom));display:none;font-size:10px;padding:8px 12px}#gift{position:fixed;inset:0;display:none;place-content:center;text-align:center;background:#030612d9;pointer-events:none}#gift b{font-size:65px;color:#f2ce8d}#gift p{font-size:13px;color:#d6e4f4}
 #motionBtn{position:fixed;bottom:max(12px,env(safe-area-inset-bottom));left:12px;display:none;font-size:10px;padding:8px 12px;z-index:5}#motionInfo{position:fixed;left:12px;bottom:calc(max(12px,env(safe-area-inset-bottom)) + 36px);font-size:10px;color:#d7e6f9;max-width:65vw;pointer-events:none}#bottom{bottom:calc(max(22px,env(safe-area-inset-bottom)) + 25px)}
 #c{touch-action:none;user-select:none;-webkit-user-select:none}#cameraBtn{position:fixed;right:12px;bottom:max(12px,env(safe-area-inset-bottom));display:none;font-size:11px;padding:9px 12px;z-index:5}#motionBtn{font-size:11px;padding:9px 12px}#gift{pointer-events:auto;z-index:8;padding:24px}#gift button{margin:18px auto 0;display:block}#status:empty{display:none!important}#bottom p{max-width:90vw;margin:8px auto 0}#bottom{bottom:calc(max(22px,env(safe-area-inset-bottom)) + 30px)}#touchHint{position:fixed;top:max(16px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);padding:8px 14px;color:#f5e7c8;background:#10192ccc;border:1px solid #d1c19b33;border-radius:20px;font-size:11px;opacity:0;transition:opacity .25s;pointer-events:none;z-index:6;white-space:nowrap}
@@ -233,9 +233,53 @@ function envMat(col,extra={}){let m=new Q.MeshStandardMaterial({color:col,roughn
 const mountainMat=new Q.MeshBasicMaterial({vertexColors:true,transparent:true,opacity:0,side:Q.DoubleSide});envMats.push(mountainMat);
 for(let k=0;k<3;k++){let pos=[],colors=[],indices=[],N=140,rows=7,rad=32+k*15;for(let i=0;i<=N;i++){let a=i/N*T;let ridge=(4.5+k*1.8)+(2.1+k*.8)*Math.sin(a*9+k*2)**2+(2.3+k)*Math.abs(Math.sin(a*4.3+k));for(let j=0;j<rows;j++){let v=j/(rows-1),r=rad+(1-v)*8;let y=v*ridge+(j>0&&j<rows-1?.55*Math.sin(i*1.7+j*2.1):0);pos.push(Math.cos(a)*r,y,Math.sin(a)*r);let snow=v>.7?(.14+.07*Math.sin(i*.7+j))*(v-.48):0;colors.push(.025+k*.012+snow,.045+k*.014+snow*1.1,.071+k*.017+snow*1.35);if(i<N&&j<rows-1){let z=i*rows+j;indices.push(z,z+rows,z+1,z+1,z+rows,z+rows+1)}}}let geo=new Q.BufferGeometry();geo.setAttribute('position',new Q.Float32BufferAttribute(pos,3));geo.setAttribute('color',new Q.Float32BufferAttribute(colors,3));geo.setIndex(indices);geo.computeVertexNormals();terrain.add(new Q.Mesh(geo,mountainMat))}
 const ground=new Q.Mesh(new Q.PlaneGeometry(150,150,180,180),new Q.ShaderMaterial({transparent:true,depthWrite:false,uniforms:{winter:{value:0},time:{value:0}},vertexShader:"varying vec3 p;varying float hill;void main(){p=position;vec3 v=position;float edge=smoothstep(3.,10.,length(p.xy));hill=edge*(.13*sin(p.x*.8+p.y*.6)+.09*cos(p.y*1.9-p.x*.7)+.065*sin(p.x*3.1+p.y*1.8));v.z+=hill;gl_Position=projectionMatrix*modelViewMatrix*vec4(v,1.);}",fragmentShader:"varying vec3 p;varying float hill;uniform float winter,time;void main(){float d=length(p.xy);float grain=fract(sin(dot(floor(p.xy*70.),vec2(12.9898,78.233)))*43758.5453);float n=.5+.5*sin(p.x*2.7+sin(p.y*3.1))*cos(p.y*2.3);float ice=1.-smoothstep(2.1,4.2,d);vec3 snow=vec3(.14,.20,.33)*( .85+.42*n+hill*.85+grain*.12);vec3 lake=vec3(.025,.044,.083)+vec3(.009,.016,.03)*sin(p.y*28.+p.x*2.+time*.15);vec3 c=mix(snow,lake,ice);float w=exp(-dot(p.xy-vec2(4.25,8.4),p.xy-vec2(5.2,4.7))*.115)+.75*exp(-dot(p.xy-vec2(-4.30,4.5),p.xy-vec2(-5.5,4.2))*.13)+.62*exp(-dot(p.xy-vec2(-3.15,.45),p.xy-vec2(-4.6,3.1))*.58);c+=w*vec3(.38,.19,.055)*( .85+.15*sin(time*5.));gl_FragColor=vec4(c,winter*mix(.97,.64,ice));}" }));ground.rotation.x=-Math.PI/2;ground.position.y=-.04;ground.renderOrder=1;scene.add(ground);
-// Background conifers, clustered on the far side of the lake, subtle silhouettes.
-let pineMat=envMat(0x10212b),pineSnow=envMat(0x536b7a),trunkMat=envMat(0x25252c);
-const pineGeo=new Q.ConeGeometry(1,2,8);const inst=new Q.InstancedMesh(pineGeo,pineMat,155*4),si=new Q.InstancedMesh(pineGeo,pineSnow,155*4);let temp=new Q.Object3D();for(let i=0;i<155;i++){let a=R(0,T),r=R(13,27),x=Math.cos(a)*r,z=Math.sin(a)*r,h=R(1.9,5.1);for(let j=0;j<4;j++){let width=h*(.19-j*.038);temp.position.set(x,h*(.30+j*.17),z);temp.scale.set(width,h*.25,width);temp.rotation.y=a;temp.updateMatrix();inst.setMatrixAt(i*4+j,temp.matrix);temp.position.y+=h*.085;temp.scale.multiplyScalar(.80);temp.updateMatrix();si.setMatrixAt(i*4+j,temp.matrix)}}terrain.add(inst,si);
+
+// Sparse conifers: articulated branches, needle clusters and snow lying on the upper boughs.
+// All tree parts are instanced to keep mobile draw calls low.
+let pineMat=envMat(0x294336,{roughness:.98,side:Q.DoubleSide}),pineSnow=envMat(0xd1e0ee,{roughness:1}),trunkMat=envMat(0x55463b,{roughness:1});
+const temp=new Q.Object3D(),up=new Q.Vector3(0,1,0);
+const needleVerts=[],needleColors=[];
+for(let i=0;i<128;i++){
+ let y=R(.025,.98),ang=i*2.399963+R(-.26,.26),rad=.69*Math.pow(1-y,.65)*R(.55,1.04);
+ let x=Math.cos(ang),z=Math.sin(ang),width=R(.012,.024),base=.08*(1-y),tipY=y+R(.06,.17);
+ needleVerts.push(x*base-z*width,y,z*base+x*width,x*base+z*width,y,z*base-x*width,x*rad,tipY,z*rad);
+ let v=R(.69,1.18);for(let j=0;j<3;j++)needleColors.push(v*(j===2?.87:1),v*(j===2?.94:1),v);
+}
+const needleClusterGeo=new Q.BufferGeometry();needleClusterGeo.setAttribute('position',new Q.Float32BufferAttribute(needleVerts,3));needleClusterGeo.setAttribute('color',new Q.Float32BufferAttribute(needleColors,3));needleClusterGeo.computeVertexNormals();
+const foliageMat=envMat(0x345a41,{roughness:.98,side:Q.DoubleSide,vertexColors:true});
+const twigGeo=new Q.CylinderGeometry(.013,.04,1,6);
+const barkGeo=new Q.CylinderGeometry(.045,.15,1,10);
+const clumpGeo=new Q.SphereGeometry(1,10,7);let cl=clumpGeo.attributes.position;for(let i=0;i<cl.count;i++){let x=cl.getX(i),y=cl.getY(i),z=cl.getZ(i),m=1+.10*Math.sin(x*9+y*7+z*6)+.06*Math.cos(z*12-x*6);cl.setXYZ(i,x*m,y*m,z*m)}cl.needsUpdate=true;clumpGeo.computeVertexNormals();
+const forestSpecs=[];
+for(let i=0;i<32;i++){
+ // Open intervals between groves leave the mountain ridge readable.
+ let a=(i/32)*T+R(-.075,.075),r=R(15,25);let h=R(3.0,6.4);
+ forestSpecs.push({x:Math.cos(a)*r,z:Math.sin(a)*r,h,phase:R(0,T)});
+}
+const branchSpecs=[],snowSpecs=[];
+for(const tr of forestSpecs){
+ const levels=10+Math.floor(tr.h*.55);
+ for(let l=0;l<levels;l++){
+ let u=.16+l*.80/(levels-1),cnt=l<levels-3?5:3;
+ for(let j=0;j<cnt;j++){
+ let a=j*T/cnt+tr.phase+l*.64+R(-.19,.19);
+ let len=tr.h*.29*Math.pow(1-u,.73)*R(.80,1.17),y=tr.h*u;
+ let root=new Q.Vector3(tr.x,y,tr.z),dir=new Q.Vector3(Math.cos(a),-.12+u*.28,Math.sin(a)).normalize();
+ branchSpecs.push({root,dir,len,thick:R(.30,.43)*len,snow:false});
+ // Smaller side sprays break the silhouette and eliminate stacked cone shapes.
+ for(let side of [-1,1]){let rr=root.clone().addScaledVector(dir,len*.46),aa=a+side*R(.49,.75),dd=new Q.Vector3(Math.cos(aa),.05+u*.15,Math.sin(aa)).normalize();branchSpecs.push({root:rr,dir:dd,len:len*R(.40,.58),thick:len*.15,snow:false})}
+ if(Math.random()<.78){
+ let pos=root.clone().addScaledVector(dir,len*R(.47,.65));pos.y+=.065+len*.06;
+ snowSpecs.push({pos,a,len:len*R(.26,.43),width:len*R(.085,.14),height:len*R(.040,.075)});
+ }
+ }
+ }
+}
+const trunks=new Q.InstancedMesh(barkGeo,trunkMat,forestSpecs.length),twigs=new Q.InstancedMesh(twigGeo,trunkMat,branchSpecs.length),foliage=new Q.InstancedMesh(needleClusterGeo,foliageMat,branchSpecs.length),snowBoughs=new Q.InstancedMesh(clumpGeo,pineSnow,snowSpecs.length);
+forestSpecs.forEach((tr,i)=>{temp.position.set(tr.x,tr.h*.5,tr.z);temp.rotation.set(0,0,0);temp.scale.set(tr.h*.29,tr.h,tr.h*.29);temp.updateMatrix();trunks.setMatrixAt(i,temp.matrix)});
+branchSpecs.forEach((br,i)=>{temp.position.copy(br.root);temp.quaternion.setFromUnitVectors(up,br.dir);temp.scale.set(br.thick,br.len,br.thick);temp.updateMatrix();foliage.setMatrixAt(i,temp.matrix);let shade=R(.78,1.18);foliage.setColorAt(i,new Q.Color(shade,shade,shade));temp.position.copy(br.root).addScaledVector(br.dir,br.len*.49);temp.scale.setScalar(br.len);temp.updateMatrix();twigs.setMatrixAt(i,temp.matrix)});
+snowSpecs.forEach((p,i)=>{temp.position.copy(p.pos);temp.rotation.set(0,-p.a,0);temp.scale.set(p.len,p.height,p.width);temp.updateMatrix();snowBoughs.setMatrixAt(i,temp.matrix)});
+terrain.add(trunks,twigs,foliage,snowBoughs);
 
 // Procedural material maps (not photo textures), 3-D construction based on the reference cabins.
 
@@ -414,7 +458,7 @@ params.set([u,Math.random(),Math.random()],i*3);
 let q=Math.random(),v=R(.65,1);cols.set(q>.965?[v,v*.88,v*.66]:q>.85?[v*.88,v*.84,v]:[v*.82,v*.91,v],i*3)
 }
 const geo=new Q.BufferGeometry();geo.setAttribute('position',new Q.BufferAttribute(positions,3));geo.setAttribute('origin',new Q.BufferAttribute(origins,3));geo.setAttribute('seed',new Q.BufferAttribute(params,3));geo.setAttribute('tint',new Q.BufferAttribute(cols,3));
-const pointVS="attribute vec3 origin,seed,tint;uniform float t,elapsed,scatter,reflection,dpr,fade;varying vec3 c;varying float a;void main(){float p=smoothstep(0.,1.,(elapsed-6.8-seed.x*2.2-seed.y*1.3)/5.4);float f=smoothstep(6.0,8.1,elapsed);vec3 q=origin;float ang=(1.-p)*(elapsed*.32+seed.y*2.4);q.xz=mat2(cos(ang),-sin(ang),sin(ang),cos(ang))*q.xz;q=mix(q,position,p);q=mix(q,origin,scatter*.9);q.x+=sin(t*.8+seed.y*30.+q.y)*.035;q.z+=cos(t*.9+seed.z*25.+q.y)*.035;if(reflection>0.5){q.y=-q.y*.72-.12;q.x+=sin(q.y*8.+t*.9)*.045;}vec4 mv=modelViewMatrix*vec4(q,1.);gl_Position=projectionMatrix*mv;float sz=(.61+pow(seed.z,6.)*2.5)*(1.+.12*sin(t*2.+seed.y*40.));gl_PointSize=clamp(sz*dpr*22./max(4.,-mv.z),.9,7.);c=tint;a=f*(.56+.44*seed.y)*(.72+.28*sin(t*2.1+seed.z*40.))*fade;if(reflection>.5)a*=.20*exp(q.y*.20);}";
+const pointVS="attribute vec3 origin,seed,tint;uniform float t,elapsed,scatter,reflection,dpr,fade;varying vec3 c;varying float a;void main(){float p=smoothstep(0.,1.,(elapsed-6.8-seed.x*2.2-seed.y*1.3)/5.4);float f=smoothstep(6.0,8.1,elapsed);vec3 q=origin;float ang=(1.-p)*(elapsed*.32+seed.y*2.4);q.xz=mat2(cos(ang),-sin(ang),sin(ang),cos(ang))*q.xz;q=mix(q,position,p);q=mix(q,origin,scatter*.9);q.x+=sin(t*.8+seed.y*30.+q.y)*.035;q.z+=cos(t*.9+seed.z*25.+q.y)*.035;if(reflection>0.5){q.y=-q.y*.72-.12;q.x+=sin(q.y*8.+t*.9)*.045;}vec4 mv=modelViewMatrix*vec4(q,1.);gl_Position=projectionMatrix*mv;float sz=(.61+pow(seed.z,6.)*2.5)*(1.+.12*sin(t*2.+seed.y*40.));gl_PointSize=clamp(sz*dpr*22./max(4.,-mv.z),.9,7.);float phase=position.y*1.9-t*2.4+atan(position.z,position.x)*.7;float wave=pow(.5+.5*sin(phase),6.);c=tint*(.92+.30*wave);a=f*(.56+.44*seed.y)*(.69+.21*sin(t*2.1+seed.z*40.)+.24*wave)*fade;if(reflection>.5)a*=.20*exp(q.y*.20);}";
 const pointFS="varying vec3 c;varying float a;void main(){float r=length(gl_PointCoord-.5)*2.;if(r>1.)discard;float z=exp(-r*r*5.5)+.18*pow(1.-r,2.);gl_FragColor=vec4(c,a*z);}";
 function pointMat(refl){return new Q.ShaderMaterial({uniforms:{t:{value:0},elapsed:{value:0},scatter:{value:0},reflection:{value:refl},dpr:{value:renderer.getPixelRatio()},fade:{value:1}},vertexShader:pointVS,fragmentShader:pointFS,transparent:true,depthWrite:false,blending:Q.AdditiveBlending})}
 const tree=new Q.Points(geo,pointMat(0)),ref=new Q.Points(geo,pointMat(1));tree.frustumCulled=ref.frustumCulled=false;tree.renderOrder=3;ref.renderOrder=2;scene.add(tree,ref);
@@ -424,6 +468,17 @@ for(let j=0;j<3;j++){let p=[];for(let i=0;i<=650;i++){let u=i/650,a=u*T*7.4+j*.0
 const threadMat=new Q.LineBasicMaterial({color:0xbdd8ff,transparent:true,opacity:0,depthWrite:false,blending:Q.AdditiveBlending});let segs=[];
 for(let j=0;j<340;j++){let u=(j%28+.24)/28,a=j*2.399963;for(let k=0;k<24;k++){let f=k/24,n=(k+1)/24;for(let v of [f,n]){let rad=2.34*Math.pow(1-u,.93)*v,ang=a+.25*v*Math.sin(j*.7);segs.push(Math.cos(ang)*rad,u*7.4+.28*(1-v)+.07*Math.sin(v*10+j),Math.sin(ang)*rad)}}}
 const threadGeo=new Q.BufferGeometry();threadGeo.setAttribute('position',new Q.Float32BufferAttribute(segs,3));const threads=new Q.LineSegments(threadGeo,threadMat);scene.add(threads);
+
+// Traveling streams: coherent heads and trailing particles move along actual 3-D helical paths.
+// Some flow upwards, others downwards, with softly tapered tails and no solid ribbons.
+const flowN=innerWidth<700?5600:8400,flowPos=new Float32Array(flowN*3),flowSeed=new Float32Array(flowN*3);
+const streamCount=innerWidth<700?56:84,perStream=100;
+for(let i=0;i<flowN;i++){let k=Math.floor(i/perStream),j=i%perStream;flowPos.set([k/streamCount,j/(perStream-1),R(0,1)],i*3);flowSeed.set([R(.0,1),R(0,1),R(0,1)],i*3)}
+const flowGeo=new Q.BufferGeometry();flowGeo.setAttribute('position',new Q.BufferAttribute(flowPos,3));flowGeo.setAttribute('seed',new Q.BufferAttribute(flowSeed,3));
+const flowVS="attribute vec3 seed;uniform float t,fade,scatter,dpr,reflection;varying vec3 col;varying float opacity;void main(){float lane=floor(position.x*9.0);float signDir=mod(lane,3.)<1.?-1.:1.;float speed=.052+mod(lane,4.)*.011;float head=fract(position.x*6.7+t*speed*signDir);float tail=position.y;float u=fract(head-signDir*tail*(.052+mod(lane,3.)*.019));float a=u*46.5+lane*.67+sin(t*.24+lane)*.15;float rad=(2.39+sin(lane*2.1)*.09)*pow(max(0.,1.-u),.93);float loosen=.02+tail*.038;vec3 q=vec3(cos(a)*rad+sin(seed.x*31.)*loosen,u*7.4+cos(seed.y*31.)*loosen,sin(a)*rad+sin(seed.z*31.)*loosen);if(reflection>.5){q.y=-q.y*.72-.12;q.x+=sin(q.y*8.+t*.9)*.045;}vec4 mv=modelViewMatrix*vec4(q,1.);gl_Position=projectionMatrix*mv;float pulse=pow(1.-tail,2.1);gl_PointSize=clamp((.95+2.6*pulse+seed.z*.6)*dpr*17./max(4.,-mv.z),.85,6.5);vec3 cold=vec3(.73,.87,1.);vec3 warm=vec3(1.,.88,.65);col=mix(cold,warm,step(7.,lane)*.82);opacity=fade*(1.-scatter)*smoothstep(0.,.045,u)*(1.-smoothstep(.955,1.,u))*(.13+.87*pulse)*(.67+.33*seed.y);if(reflection>.5)opacity*=.16*exp(q.y*.20);}";
+const flowFS="varying vec3 col;varying float opacity;void main(){float r=length((gl_PointCoord-.5)*2.);float a=exp(-r*r*4.4)*(1.-smoothstep(.78,1.,r));gl_FragColor=vec4(col,opacity*a);}";
+function makeFlow(reflection){return new Q.Points(flowGeo,new Q.ShaderMaterial({uniforms:{t:{value:0},fade:{value:0},scatter:{value:0},dpr:{value:renderer.getPixelRatio()},reflection:{value:reflection}},vertexShader:flowVS,fragmentShader:flowFS,transparent:true,depthWrite:false,blending:Q.AdditiveBlending}))}
+const flow=makeFlow(0),flowReflection=makeFlow(1);flow.frustumCulled=flowReflection.frustumCulled=false;flow.renderOrder=4;flowReflection.renderOrder=2;scene.add(flow,flowReflection);
 const starTex=(()=>{let c=document.createElement('canvas');c.width=c.height=128;let ctx=c.getContext('2d'),gr=ctx.createRadialGradient(64,64,0,64,64,64);gr.addColorStop(0,'white');gr.addColorStop(.055,'#ffffffee');gr.addColorStop(.16,'#b3caffaa');gr.addColorStop(.38,'#8c9fff18');gr.addColorStop(1,'#8c9fff00');ctx.fillStyle=gr;ctx.fillRect(0,0,128,128);return new Q.CanvasTexture(c)})();
 let topper=new Q.Sprite(new Q.SpriteMaterial({map:starTex,color:0xdbe6ff,opacity:0,transparent:true,depthWrite:false,blending:Q.AdditiveBlending}));topper.position.set(0,7.57,0);topper.scale.set(1.7,1.7,1);scene.add(topper);
 const globe=new Q.Group();globe.position.set(0,7.60,0);scene.add(globe);
@@ -447,7 +502,7 @@ sky.material.uniforms.time.value=t;sky.material.uniforms.winter.value=env;
 for(let m of envMats)m.opacity=env;ground.material.uniforms.winter.value=env;ground.material.uniforms.time.value=t;terrain.visible=env>.002;
 for(let l of lamps)l.intensity=env*8;fireLight.intensity=env*(8.2+1.2*Math.sin(t*8.2)+.8*Math.sin(t*12.2));flameMat.uniforms.t.value=t;flameMat.uniforms.fade.value=env*.72;fireVolumeMat.uniforms.t.value=t;fireVolumeMat.uniforms.fade.value=env;fireVolume.updateWorldMatrix(true,false);fireVolumeMat.uniforms.eye.value.copy(camera.position);fireVolume.worldToLocal(fireVolumeMat.uniforms.eye.value);smokeMat.uniforms.t.value=t;smokeMat.uniforms.fade.value=env;
 for(let ob of [tree,ref]){let u=ob.material.uniforms;u.t.value=t;u.elapsed.value=e;u.scatter.value=spread;ob.visible=e>6.0}
-spiralMat.opacity=E((e-12)/3)*(1-spread)*.59;spirals.visible=e>12;threadMat.opacity=E((e-11)/4)*(1-spread)*.14;threads.visible=e>11;topper.material.opacity=complete*(1-spread);topper.scale.setScalar(1.05+.10*Math.sin(t*1.9));globeMat.opacity=complete*(1-spread)*.44;globe.rotation.y=t*.23;globe.rotation.z=.27;
+for(let obj of [flow,flowReflection]){let u=obj.material.uniforms;u.t.value=t;u.fade.value=E((e-11)/4);u.scatter.value=spread;obj.visible=e>11;}spiralMat.opacity=E((e-12)/3)*(1-spread)*.42;spirals.visible=e>12;threadMat.opacity=E((e-11)/4)*(1-spread)*.14;threads.visible=e>11;topper.material.opacity=complete*(1-spread);topper.scale.setScalar(1.05+.10*Math.sin(t*1.9));globeMat.opacity=complete*(1-spread)*.44;globe.rotation.y=t*.23;globe.rotation.z=.27;
 hit=[];gift3.forEach((ob,i)=>{ob.visible=complete>.15&&spread<.92;ob.scale.setScalar(Math.max(.01,complete));ob.rotation.y=t*.36+i;if(ob.visible){vp.copy(ob.position).project(camera);if(Math.abs(vp.x)<1.1&&Math.abs(vp.y)<1.1)hit.push({x:(vp.x*.5+.5)*W,y:(.5-vp.y*.5)*H,i})}});
 snowMaterial.uniforms.time.value=t;snowMaterial.uniforms.amount.value=(.72+.25*env)+gust*.12;snowMaterial.uniforms.wind.value=gust;sf.visible=true;
 renderer.render(scene,camera)
