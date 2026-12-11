@@ -1,11 +1,12 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>星河之礼 · 冬日村落 V6 · 星光启程</title><style>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>星河之礼 · 星河冬夜 V7 · 3D</title><style>
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#030612;color:#f4e8d3;font-family:system-ui,-apple-system,sans-serif}canvas{position:fixed;inset:0;width:100%;height:100%}#entry{position:fixed;inset:0;display:grid;place-content:center;text-align:center;background:radial-gradient(ellipse at center,#16243b70,transparent 70%);padding:24px}h1{font:italic 42px Georgia,serif;margin:20px 0;letter-spacing:3px}small{letter-spacing:4px;color:#d5c6aa}button{font:inherit;color:#f8e7c7;border:1px solid #b9a585;border-radius:40px;background:#16223cbb;padding:13px 24px;cursor:pointer}#symbol{font-size:78px;color:#f2d29a;text-shadow:0 0 38px #ecb873;margin:28px}#status{position:fixed;left:12px;top:max(15px,env(safe-area-inset-top));font-size:11px;color:#d9e8ff;background:#101a2ac9;border-radius:12px;padding:8px 12px;display:none;max-width:66vw}#video{position:fixed;right:12px;top:max(15px,env(safe-area-inset-top));width:85px;border:1px solid #d9e8ff55;border-radius:12px;transform:scaleX(-1);display:none;object-fit:cover}#bottom{position:fixed;bottom:max(22px,env(safe-area-inset-bottom));left:0;right:0;text-align:center;pointer-events:none;display:none;padding:12px}#bottom strong{font:italic 30px Georgia,serif;text-shadow:0 0 20px #accbff}#bottom p{font-size:11px;color:#aebdd4;line-height:1.7}#stop{position:fixed;right:12px;bottom:max(12px,env(safe-area-inset-bottom));display:none;font-size:10px;padding:8px 12px}#gift{position:fixed;inset:0;display:none;place-content:center;text-align:center;background:#030612d9;pointer-events:none}#gift b{font-size:65px;color:#f2ce8d}#gift p{font-size:13px;color:#d6e4f4}
 #motionBtn{position:fixed;bottom:max(12px,env(safe-area-inset-bottom));left:12px;display:none;font-size:10px;padding:8px 12px;z-index:5}#motionInfo{position:fixed;left:12px;bottom:calc(max(12px,env(safe-area-inset-bottom)) + 36px);font-size:10px;color:#d7e6f9;max-width:65vw;pointer-events:none}#bottom{bottom:calc(max(22px,env(safe-area-inset-bottom)) + 25px)}
 #c{touch-action:none;user-select:none;-webkit-user-select:none}#cameraBtn{position:fixed;right:12px;bottom:max(12px,env(safe-area-inset-bottom));display:none;font-size:11px;padding:9px 12px;z-index:5}#motionBtn{font-size:11px;padding:9px 12px}#gift{pointer-events:auto;z-index:8;padding:24px}#gift button{margin:18px auto 0;display:block}#status:empty{display:none!important}#bottom p{max-width:90vw;margin:8px auto 0}#bottom{bottom:calc(max(22px,env(safe-area-inset-bottom)) + 30px)}#touchHint{position:fixed;top:max(16px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);padding:8px 14px;color:#f5e7c8;background:#10192ccc;border:1px solid #d1c19b33;border-radius:20px;font-size:11px;opacity:0;transition:opacity .25s;pointer-events:none;z-index:6;white-space:nowrap}
 #entry{z-index:9;background:radial-gradient(ellipse at 50% 66%,#193e8b33,transparent 58%)}#entry #start{background:transparent;border:0;padding:30px 8px;outline-offset:8px;text-align:center;width:min(92vw,650px)}#entry h1{font:italic 400 clamp(34px,8.7vw,70px)/1.2 Georgia,serif;letter-spacing:.01em;color:#eff3ff;text-shadow:0 0 12px #779dfd88,0 0 38px #4a80ff66;margin:0 0 22px}#entry span{font-size:11px;letter-spacing:.18em;color:#c1cce288}#bottom strong{font-size:26px}#cameraBtn,#motionBtn{background:#101a2a99}
-</style></head><body><canvas id="c"></canvas><video id="video" playsinline muted autoplay></video><div id="status" role="status"></div><div id="entry"><button id="start" aria-label="开启冬日世界"><h1>Merry Christmas</h1><span>轻触，开启星光之旅</span></button></div><div id="bottom"><strong>Merry Christmas</strong><p>滑动环游 · 双指缩放 · 点击礼物<br>长按释放星尘 · 可选体感与隔空手势</p></div><button id="cameraBtn" aria-pressed="false">开启手势</button><div id="touchHint" role="status"></div><button id="motionBtn" aria-pressed="false">开启手机体感</button><div id="motionInfo" role="status"></div><div id="gift"><b>✧</b><h1>冬日礼物</h1><p>照片预留位置</p><button id="closeGift">收好礼物</button></div>
-<script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands@0.4.1675469240/hands.js" crossorigin="anonymous"></script><script>
+#cinema{pointer-events:none;z-index:0}#c{z-index:1}#entry{z-index:9}#bottom,#status,#video,#motionInfo{z-index:3}#entry h1{text-shadow:0 0 13px #9aaeff66;font-style:italic}#bottom strong{font:italic 400 25px Georgia,serif;letter-spacing:.03em;color:#e9e3d9;text-shadow:0 0 13px #b3bfff66}#bottom p{color:#c7cdd78a;font-size:10px}#cameraBtn,#motionBtn{border-color:#aab7d03a;color:#cbd3e0;background:#060b1688}#gift{background:#02040be8}
+</style></head><body><canvas id="cinema"></canvas><canvas id="c"></canvas><video id="video" playsinline muted autoplay></video><div id="status" role="status"></div><div id="entry"><button id="start" aria-label="开启冬日世界"><h1>Merry Christmas</h1><span>轻触，开启星光之旅</span></button></div><div id="bottom"><strong>Merry Christmas</strong><p>滑动环游 · 双指缩放 · 点击礼物<br>长按释放星尘 · 可选体感与隔空手势</p></div><button id="cameraBtn" aria-pressed="false">开启手势</button><div id="touchHint" role="status"></div><button id="motionBtn" aria-pressed="false">开启手机体感</button><div id="motionInfo" role="status"></div><div id="gift"><b>✧</b><h1>冬日礼物</h1><p>照片预留位置</p><button id="closeGift">收好礼物</button></div>
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script><script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands@0.4.1675469240/hands.js" crossorigin="anonymous"></script><script>
 'use strict';
 const $=id=>document.getElementById(id),c=$('c'),g=c.getContext('2d'),v=$('video'),st=$('status'),T=Math.PI*2,R=(a,b)=>a+Math.random()*(b-a),C=(x,a,b)=>Math.max(a,Math.min(b,x)),E=x=>{x=C(x,0,1);return x*x*(3-2*x)};
 let W,H,D,started=false,startAt=0,angle=0,turn=0,pitch=0,pitchGoal=0,zoom=1,zoomGoal=1,spread=0,spreadGoal=0,stream=null,tracker=null,tracking=false,busy=false,lastHand=0,cursor=null,hit=[],pinched=false,giftOpen=false,gesture='等待手势',stable='',stableCount=0,lastProcess=0,lastFrame=0;
@@ -176,7 +177,7 @@ c.addEventListener('pointercancel',()=>{endHold();touches.clear();firstPoint=nul
 c.addEventListener('contextmenu',ev=>ev.preventDefault());
 c.addEventListener('wheel',ev=>{if(!started||giftOpen)return;ev.preventDefault();zoomGoal=C(zoomGoal-ev.deltaY*.001,.68,1.6);touchActiveUntil=performance.now()+1200},{passive:false});
 
-function draw(now){
+function drawFallback(now){
 const dt=Math.min(.05,(now-lastFrame)/1000||.016);lastFrame=now;const t=now/1000,e=started?(now-startAt)/1000:0,env=E((e-10.8)/6.5),build=E((e-13)/9.5),complete=E((e-22.5)/2.8);
 spread+=(spreadGoal-spread)*Math.min(1,dt*4);angle+=dt*.19;if(now-lastHand<400){angle+=(turn-angle)*dt*2.6}else{turn=angle;pitchGoal=0;cursor=null}pitch+=(pitchGoal-pitch)*dt*4;zoom+=(zoomGoal-zoom)*dt*4;motionYaw+=(motionTargetYaw-motionYaw)*Math.min(1,dt*5);motionPitch+=(motionTargetPitch-motionPitch)*Math.min(1,dt*5);touchYaw+=(touchGoalYaw-touchYaw)*Math.min(1,dt*9);touchPitch+=(touchGoalPitch-touchPitch)*Math.min(1,dt*9);viewAngle=angle+motionYaw+touchYaw;viewPitch=C(pitch+motionPitch+touchPitch,-.7,.7);const gust=Math.max(C((shakeUntil-now)/1900,0,1),C((touchBurstUntil-now)/1500,0,1));
 g.globalCompositeOperation='source-over';g.fillStyle='#02040c';g.fillRect(0,0,W,H);
@@ -216,6 +217,97 @@ if(gust>0){g.globalCompositeOperation='lighter';for(let j=0;j<90;j++){const q=j*
 if(cursor){g.globalCompositeOperation='lighter';sprite(cursor.x,cursor.y,33,4,.85);g.strokeStyle='#ffe7b9';g.lineWidth=1;g.beginPath();g.arc(cursor.x,cursor.y,8,0,T);g.stroke();let h=hit.find(p=>Math.hypot(p.x-cursor.x,p.y-cursor.y)<35);if(h){g.beginPath();g.arc(h.x,h.y,21,0,T);g.stroke()}}
 }
 g.globalCompositeOperation='source-over';g.globalAlpha=1;requestAnimationFrame(draw)}
+
+function createCinema(){
+const Q=window.THREE;if(!Q)throw Error('Three.js unavailable');
+const renderer=new Q.WebGLRenderer({canvas:$('cinema'),antialias:false,alpha:false,powerPreference:'high-performance'});renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.5));renderer.setClearColor(0x03050e);renderer.outputColorSpace=Q.SRGBColorSpace;
+const scene=new Q.Scene(),camera=new Q.PerspectiveCamera(40,W/H,.12,160);scene.fog=new Q.FogExp2(0x07111d,.019);
+const world=new Q.Group();scene.add(world);
+const sky=new Q.Mesh(new Q.SphereGeometry(95,32,20),new Q.ShaderMaterial({side:Q.BackSide,depthWrite:false,uniforms:{time:{value:0},winter:{value:0}},vertexShader:"varying vec3 vP;void main(){vP=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}",fragmentShader:"varying vec3 vP;uniform float time,winter;void main(){vec3 d=normalize(vP);float h=max(0.,d.y);vec3 col=mix(vec3(.026,.043,.075),vec3(.003,.005,.018),smoothstep(-.08,.74,d.y));float a=atan(d.z,d.x);float neb=exp(-pow((d.y-.14-.09*sin(a*2.5)),2.)*37.)*(.45+.55*sin(a*3.+1.));col+=vec3(.014,.021,.061)*neb;float aur=exp(-pow((d.y-.22-.055*sin(a*5.+time*.1)),2.)*140.);aur*=.55+.45*sin(a*8.+sin(a*14.)+time*.16);col+=winter*aur*vec3(.006,.045,.037);gl_FragColor=vec4(col,1.);}" }));scene.add(sky);
+const nstar=innerWidth<700?1400:2400,sp=new Float32Array(nstar*3),starC=new Float32Array(nstar*3);for(let i=0;i<nstar;i++){let y=R(-.07,.99),a=R(0,T),r=Math.sqrt(1-y*y)*75;sp.set([r*Math.cos(a),y*75,r*Math.sin(a)],i*3);let l=R(.22,.65);starC.set([l*.72,l*.82,l],i*3)}
+const starGeo=new Q.BufferGeometry();starGeo.setAttribute('position',new Q.BufferAttribute(sp,3));starGeo.setAttribute('color',new Q.BufferAttribute(starC,3));scene.add(new Q.Points(starGeo,new Q.PointsMaterial({size:.066,vertexColors:true,transparent:true,opacity:.73,depthWrite:false,blending:Q.AdditiveBlending})));
+scene.add(new Q.HemisphereLight(0x9ab4e9,0x35414d,1.1));const moon=new Q.DirectionalLight(0xb7caff,1.25);moon.position.set(-7,12,8);scene.add(moon);
+// Low-key mountain ranges, actual 3D meshes with snow on upper slopes.
+const terrain=new Q.Group();world.add(terrain);const envMats=[];
+function envMat(col,extra={}){let m=new Q.MeshStandardMaterial({color:col,roughness:.92,transparent:true,opacity:0,...extra});envMats.push(m);return m}
+const mountainMat=new Q.MeshBasicMaterial({vertexColors:true,transparent:true,opacity:0,side:Q.DoubleSide});envMats.push(mountainMat);
+for(let k=0;k<3;k++){let pos=[],colors=[],indices=[],N=140,rows=7,rad=32+k*15;for(let i=0;i<=N;i++){let a=i/N*T;let ridge=(4.5+k*1.8)+(2.1+k*.8)*Math.sin(a*9+k*2)**2+(2.3+k)*Math.abs(Math.sin(a*4.3+k));for(let j=0;j<rows;j++){let v=j/(rows-1),r=rad+(1-v)*8;let y=v*ridge+(j>0&&j<rows-1?.55*Math.sin(i*1.7+j*2.1):0);pos.push(Math.cos(a)*r,y,Math.sin(a)*r);let snow=v>.7?(.14+.07*Math.sin(i*.7+j))*(v-.48):0;colors.push(.025+k*.012+snow,.045+k*.014+snow*1.1,.071+k*.017+snow*1.35);if(i<N&&j<rows-1){let z=i*rows+j;indices.push(z,z+rows,z+1,z+1,z+rows,z+rows+1)}}}let geo=new Q.BufferGeometry();geo.setAttribute('position',new Q.Float32BufferAttribute(pos,3));geo.setAttribute('color',new Q.Float32BufferAttribute(colors,3));geo.setIndex(indices);geo.computeVertexNormals();terrain.add(new Q.Mesh(geo,mountainMat))}
+const ground=new Q.Mesh(new Q.PlaneGeometry(150,150),new Q.ShaderMaterial({transparent:true,depthWrite:false,uniforms:{winter:{value:0},time:{value:0}},vertexShader:"varying vec3 p;void main(){p=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}",fragmentShader:"varying vec3 p;uniform float winter,time;void main(){float d=length(p.xy);float grain=fract(sin(dot(floor(p.xy*45.),vec2(12.9898,78.233)))*43758.5453);float ice=exp(-d*.12);float stripe=.5+.5*sin(p.y*21.+sin(p.x*2.)+time*.2);vec3 c=vec3(.035,.049,.072)+ice*vec3(.022,.03,.059)+grain*.008+stripe*.004;gl_FragColor=vec4(c,winter*.85);}" }));ground.rotation.x=-Math.PI/2;ground.position.y=-.04;ground.renderOrder=1;scene.add(ground);
+// Background conifers, clustered on the far side of the lake, subtle silhouettes.
+let pineMat=envMat(0x10212b),pineSnow=envMat(0x536b7a),trunkMat=envMat(0x25252c);
+const pineGeo=new Q.ConeGeometry(1,2,8);const inst=new Q.InstancedMesh(pineGeo,pineMat,155*4),si=new Q.InstancedMesh(pineGeo,pineSnow,155*4);let temp=new Q.Object3D();for(let i=0;i<155;i++){let a=R(0,T),r=R(13,27),x=Math.cos(a)*r,z=Math.sin(a)*r,h=R(1.9,5.1);for(let j=0;j<4;j++){let width=h*(.19-j*.038);temp.position.set(x,h*(.30+j*.17),z);temp.scale.set(width,h*.25,width);temp.rotation.y=a;temp.updateMatrix();inst.setMatrixAt(i*4+j,temp.matrix);temp.position.y+=h*.085;temp.scale.multiplyScalar(.80);temp.updateMatrix();si.setMatrixAt(i*4+j,temp.matrix)}}terrain.add(inst,si);
+// Quiet cabin with dimensional roof, warm windows, tiny garland lights.
+let wood=envMat(0x48382e),roofmat=envMat(0x27303c),snowmat=envMat(0x8499ad),dark=envMat(0x181e24),windowMat=envMat(0xe4a65a,{emissive:0xf7ad54,emissiveIntensity:.7}),warm=envMat(0xf7d099,{emissive:0xffbf61,emissiveIntensity:1.1});
+function meshBox(w,h,d,mat,parent,x,y,z){let m=new Q.Mesh(new Q.BoxGeometry(w,h,d),mat);m.position.set(x,y,z);parent.add(m);return m}
+const cabin3=new Q.Group();terrain.add(cabin3);cabin3.position.set(5.9,.02,-4.7);cabin3.rotation.y=-.25;meshBox(2.8,1.65,1.9,wood,cabin3,0,.83,0);
+for(let j=0;j<8;j++)meshBox(2.85,.035,.035,dark,cabin3,0,.15+j*.19,.97);
+for(let sign of [-1,1]){let roof=meshBox(1.95,.14,2.3,roofmat,cabin3,sign*.77,2.08,0);roof.rotation.z=-sign*.49;let snow=meshBox(2.02,.12,2.37,snowmat,cabin3,sign*.79,2.18,0);snow.rotation.z=-sign*.49}
+meshBox(.28,.72,.32,wood,cabin3,.66,2.4,-.36);meshBox(.35,.09,.38,snowmat,cabin3,.66,2.81,-.36);
+meshBox(.48,1.0,.08,dark,cabin3,0,.51,.99);for(let x of [-.86,.86]){meshBox(.54,.58,.08,dark,cabin3,x,1.04,1.0);meshBox(.45,.49,.085,windowMat,cabin3,x,1.04,1.025);meshBox(.025,.49,.095,wood,cabin3,x,1.04,1.075);meshBox(.45,.025,.095,wood,cabin3,x,1.04,1.075)}
+for(let j=0;j<17;j++){let l=new Q.Mesh(new Q.SphereGeometry(.027,5,4),warm);l.position.set(-1.46+j*.18,1.71+.12*Math.sin(j*Math.PI/8)**2,1.12);cabin3.add(l)}
+const wreath=new Q.Mesh(new Q.TorusGeometry(.13,.032,6,18),pineMat);wreath.position.set(0,.87,1.05);cabin3.add(wreath);
+let lamp=new Q.PointLight(0xffb561,0,8,2);lamp.position.set(0,1.15,1.65);cabin3.add(lamp);
+// Fire: light cast onto snow, procedural flame particles.
+const fireGroup=new Q.Group();fireGroup.position.set(-4.6,.06,-3.1);terrain.add(fireGroup);
+for(let i=0;i<10;i++){let rock=new Q.Mesh(new Q.IcosahedronGeometry(.16,1),snowmat),a=i*T/10;rock.position.set(.51*Math.cos(a),.11,.51*Math.sin(a));rock.scale.set(1,.65,1);fireGroup.add(rock)}
+let fireLight=new Q.PointLight(0xff9542,0,7,2);fireLight.position.y=.45;fireGroup.add(fireLight);
+const firePos=new Float32Array(150*3),fireGeo=new Q.BufferGeometry();fireGeo.setAttribute('position',new Q.BufferAttribute(firePos,3));
+const flame=new Q.Points(fireGeo,new Q.PointsMaterial({color:0xffa24b,size:.085,transparent:true,opacity:0,depthWrite:false,blending:Q.AdditiveBlending}));fireGroup.add(flame);
+const fireSeed=Array.from({length:150},()=>[R(0,1),R(0,T),R(.04,.28)]);
+// Build an actual branching conical volume from layered filament point samples.
+const count=innerWidth<700?32000:52000,positions=new Float32Array(count*3),origins=new Float32Array(count*3),params=new Float32Array(count*3),cols=new Float32Array(count*3);
+for(let i=0;i<count;i++){
+let u,a,rad,y;if(i<count*.66){let branch=Math.floor(R(0,140)),tier=branch%20;u=C((tier+.30+R(-.30,.38))/20,.015,.99);a=branch*2.399963+R(-.14,.14);let frac=R(.12,1);rad=2.35*Math.pow(1-u,.93)*frac;y=u*7.4+.28*(1-frac)+.1*Math.sin(frac*10+branch);a+=frac*.34*Math.sin(branch);rad+=R(-.035,.035)}
+else if(i<count*.87){u=R(0,1);a=u*T*7.4+R(-.045,.045);rad=2.38*Math.pow(1-u,.91)+R(-.06,.06);y=u*7.4+R(-.04,.04)}
+else{u=R(0,1);a=R(0,T);rad=2.25*Math.pow(1-u,.94)*Math.sqrt(Math.random());y=u*7.4+R(-.07,.07)}
+positions.set([rad*Math.cos(a),y,rad*Math.sin(a)],i*3);
+let ca=R(0,T),cr=R(1.8,6.8),cy=R(.1,7.3);origins.set([Math.cos(ca)*cr,cy,Math.sin(ca)*cr],i*3);
+params.set([u,Math.random(),Math.random()],i*3);
+let q=Math.random(),v=R(.55,1);cols.set(q>.965?[v,v*.78,v*.45]:q>.78?[v*.79,v*.76,v]:[v*.66,v*.84,v],i*3)
+}
+const geo=new Q.BufferGeometry();geo.setAttribute('position',new Q.BufferAttribute(positions,3));geo.setAttribute('origin',new Q.BufferAttribute(origins,3));geo.setAttribute('seed',new Q.BufferAttribute(params,3));geo.setAttribute('tint',new Q.BufferAttribute(cols,3));
+const pointVS="attribute vec3 origin,seed,tint;uniform float t,elapsed,scatter,reflection,dpr,fade;varying vec3 c;varying float a;void main(){float p=smoothstep(0.,1.,(elapsed-12.0-seed.x*3.4-seed.y*2.2)/7.4);float f=smoothstep(10.2,13.4,elapsed);vec3 q=origin;float ang=(1.-p)*(elapsed*.32+seed.y*2.4);q.xz=mat2(cos(ang),-sin(ang),sin(ang),cos(ang))*q.xz;q=mix(q,position,p);q=mix(q,origin,scatter*.9);q.x+=sin(t*.8+seed.y*30.+q.y)*.035;q.z+=cos(t*.9+seed.z*25.+q.y)*.035;if(reflection>0.5){q.y=-q.y*.72-.12;q.x+=sin(q.y*8.+t*.9)*.045;}vec4 mv=modelViewMatrix*vec4(q,1.);gl_Position=projectionMatrix*mv;float sz=(.45+pow(seed.z,6.)*2.6)*(1.+.12*sin(t*2.+seed.y*40.));gl_PointSize=clamp(sz*dpr*18./max(4.,-mv.z),.65,6.5);c=tint;a=f*(.45+.55*seed.y)*(.72+.28*sin(t*2.1+seed.z*40.))*fade;if(reflection>.5)a*=.20*exp(q.y*.20);}";
+const pointFS="varying vec3 c;varying float a;void main(){float r=length(gl_PointCoord-.5)*2.;if(r>1.)discard;float z=exp(-r*r*6.)+.18*pow(1.-r,2.);gl_FragColor=vec4(c,a*z);}";
+function pointMat(refl){return new Q.ShaderMaterial({uniforms:{t:{value:0},elapsed:{value:0},scatter:{value:0},reflection:{value:refl},dpr:{value:renderer.getPixelRatio()},fade:{value:1}},vertexShader:pointVS,fragmentShader:pointFS,transparent:true,depthWrite:false,blending:Q.AdditiveBlending})}
+const tree=new Q.Points(geo,pointMat(0)),ref=new Q.Points(geo,pointMat(1));tree.frustumCulled=ref.frustumCulled=false;tree.renderOrder=3;ref.renderOrder=2;scene.add(tree,ref);
+// Fine continuous spirals, no thick bands.
+const spiralMat=new Q.LineBasicMaterial({color:0xcbdcff,transparent:true,opacity:0,depthWrite:false,blending:Q.AdditiveBlending});const spirals=new Q.Group();scene.add(spirals);
+for(let j=0;j<3;j++){let p=[];for(let i=0;i<=650;i++){let u=i/650,a=u*T*7.4+j*.038,r=2.40*Math.pow(1-u,.93);p.push(new Q.Vector3(Math.cos(a)*r,u*7.4+Math.sin(a*3)*.012,Math.sin(a)*r))}spirals.add(new Q.Line(new Q.BufferGeometry().setFromPoints(p),spiralMat))}
+const starTex=(()=>{let c=document.createElement('canvas');c.width=c.height=128;let ctx=c.getContext('2d'),gr=ctx.createRadialGradient(64,64,0,64,64,64);gr.addColorStop(0,'white');gr.addColorStop(.055,'#ffffffee');gr.addColorStop(.16,'#b3caffaa');gr.addColorStop(.38,'#8c9fff18');gr.addColorStop(1,'#8c9fff00');ctx.fillStyle=gr;ctx.fillRect(0,0,128,128);return new Q.CanvasTexture(c)})();
+let topper=new Q.Sprite(new Q.SpriteMaterial({map:starTex,color:0xdbe6ff,opacity:0,transparent:true,depthWrite:false,blending:Q.AdditiveBlending}));topper.position.set(0,7.57,0);topper.scale.set(1.7,1.7,1);scene.add(topper);
+const gift3=[];for(let i=0;i<4;i++){let h=1.0+i*1.35,a=i*2.4,r=2.1*Math.pow(1-h/7.4,.93);const obj=new Q.Group();let m=new Q.MeshStandardMaterial({color:[0xc3a477,0xa48da0,0x8ba5c0,0xc6bca9][i],metalness:.5,roughness:.32});let ribbon=new Q.MeshStandardMaterial({color:0xe6cfa5,metalness:.5,roughness:.38});meshBox(.20,.20,.20,m,obj,0,0,0);meshBox(.045,.205,.205,ribbon,obj,0,0,0);meshBox(.205,.205,.045,ribbon,obj,0,0,0);obj.position.set(Math.cos(a)*r,h,Math.sin(a)*r);scene.add(obj);gift3.push(obj)}
+// Snow lives at world-space depth rather than on a single overlay.
+let sn=innerWidth<700?650:1000,ss=new Float32Array(sn*3),sseed=[];for(let i=0;i<sn;i++)sseed.push([R(-16,16),R(0,14),R(-15,15),R(.36,1.2),R(0,T)]);let sg=new Q.BufferGeometry();sg.setAttribute('position',new Q.BufferAttribute(ss,3));const sf=new Q.Points(sg,new Q.PointsMaterial({map:starTex,color:0xd7e7ff,size:.13,transparent:true,opacity:0,depthWrite:false,blending:Q.AdditiveBlending}));sf.frustumCulled=false;scene.add(sf);
+let lastW=0,lastH=0;const vp=new Q.Vector3();
+return {render(e,t,env,complete,gust){
+if(W!==lastW||H!==lastH){renderer.setSize(W,H,false);camera.aspect=W/H;camera.updateProjectionMatrix();lastW=W;lastH=H}
+let reveal=E((e-10.7)/7),orbit=viewAngle*.67,range=(W<H?Math.max(18,12/(W/H)):17)/zoom*(1+.18*(1-E((e-11)/13)));let el=C(.12-viewPitch*.48,-.12,.42);camera.position.set(Math.sin(orbit)*range,3.4+Math.sin(el)*range,Math.cos(orbit)*range);camera.lookAt(0,3.38,0);camera.updateMatrixWorld();
+sky.material.uniforms.time.value=t;sky.material.uniforms.winter.value=env;
+for(let m of envMats)m.opacity=env;ground.material.uniforms.winter.value=env;ground.material.uniforms.time.value=t;terrain.visible=env>.002;
+lamp.intensity=env*7;fireLight.intensity=env*(3.1+.5*Math.sin(t*9)+.4*Math.sin(t*12.2));flame.material.opacity=env*.75;for(let i=0;i<150;i++){let [p,a,r]=fireSeed[i],u=(p+t*.65)%1;firePos[i*3]=Math.cos(a+t*.8)*r*(1-u);firePos[i*3+1]=u*.85;firePos[i*3+2]=Math.sin(a+t*.8)*r*(1-u)}fireGeo.attributes.position.needsUpdate=true;
+for(let ob of [tree,ref]){let u=ob.material.uniforms;u.t.value=t;u.elapsed.value=e;u.scatter.value=spread;ob.visible=e>10.2}
+spiralMat.opacity=E((e-19)/5)*(1-spread)*.37;spirals.visible=e>19;topper.material.opacity=complete*(1-spread);topper.scale.setScalar(1.3+.16*Math.sin(t*1.9));
+hit=[];gift3.forEach((ob,i)=>{ob.visible=complete>.15&&spread<.92;ob.scale.setScalar(Math.max(.01,complete));ob.rotation.y=t*.36+i;if(ob.visible){vp.copy(ob.position).project(camera);if(Math.abs(vp.x)<1.1&&Math.abs(vp.y)<1.1)hit.push({x:(vp.x*.5+.5)*W,y:(.5-vp.y*.5)*H,i})}});
+for(let i=0;i<sn;i++){let [x,y,z,v,p]=sseed[i];ss[i*3]=x+Math.sin(t*.4+p)*.55+gust*Math.sin(t*3+p)*2;ss[i*3+1]=((y-t*v)%14+14)%14;ss[i*3+2]=z+Math.sin(t*.23+p)*.35}sg.attributes.position.needsUpdate=true;sf.material.opacity=env*(.52+gust*.28);sf.visible=env>.005;
+renderer.render(scene,camera)
+}};
+}
+let cinematic=null;try{cinematic=createCinema()}catch(err){$('cinema').style.display='none';console.warn('3D unavailable; using compatibility renderer',err)}
+
+function draw(now){
+if(!cinematic){drawFallback(now);return}
+const dt=Math.min(.05,(now-lastFrame)/1000||.016);lastFrame=now;const t=now/1000,e=started?(now-startAt)/1000:0,env=E((e-10.8)/6.5),build=E((e-13)/9.5),complete=E((e-22.5)/2.8);
+spread+=(spreadGoal-spread)*Math.min(1,dt*4);angle+=dt*.19;if(now-lastHand<400){angle+=(turn-angle)*dt*2.6}else{turn=angle;pitchGoal=0;cursor=null}pitch+=(pitchGoal-pitch)*dt*4;zoom+=(zoomGoal-zoom)*dt*4;motionYaw+=(motionTargetYaw-motionYaw)*Math.min(1,dt*5);motionPitch+=(motionTargetPitch-motionPitch)*Math.min(1,dt*5);touchYaw+=(touchGoalYaw-touchYaw)*Math.min(1,dt*9);touchPitch+=(touchGoalPitch-touchPitch)*Math.min(1,dt*9);viewAngle=angle+motionYaw+touchYaw;viewPitch=C(pitch+motionPitch+touchPitch,-.7,.7);const gust=Math.max(C((shakeUntil-now)/1900,0,1),C((touchBurstUntil-now)/1500,0,1));
+
+try{cinematic.render(e,t,env,complete,gust)}catch(err){console.error(err);cinematic=null;$('cinema').style.display='none';drawFallback(now);return}
+g.clearRect(0,0,W,H);g.globalCompositeOperation='lighter';
+if(e<11.4)openingSleigh(e,t);else if(e>28)flyingSanta(e,t,env);
+if(e>9.6&&e<13.4){let q=E((e-9.6)/3.8),a=Math.sin(q*Math.PI);starflare(W*.5,H*.48,10+q*8,a*.65)}
+if(complete>.99)$('bottom').style.display='block';
+if(gust>0){for(let j=0;j<64;j++){let a=j*2.399+t*.4,r=(1-gust)*Math.min(W,H)*.55+j%7*3;sprite(W*.5+Math.cos(a)*r,H*.48+Math.sin(a)*r*.8,4+j%3,j%7===0?4:0,gust*.45)}}
+if(cursor&&e>25.3){sprite(cursor.x,cursor.y,25,4,.55);let p=hit.find(p=>Math.hypot(p.x-cursor.x,p.y-cursor.y)<35);if(p){g.strokeStyle='#e5d4ae99';g.lineWidth=.8;g.beginPath();g.arc(p.x,p.y,18,0,T);g.stroke()}}
+g.globalCompositeOperation='source-over';requestAnimationFrame(draw)}
+
 requestAnimationFrame(draw);
 const distance=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y,a.z-b.z);
 let previousPalm=null,fistLatch=false;
