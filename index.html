@@ -1,8 +1,9 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>星河之礼 · 冬日村落 V4 · 体感</title><style>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>星河之礼 · 冬日村落 V5 · 三种互动</title><style>
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#030612;color:#f4e8d3;font-family:system-ui,-apple-system,sans-serif}canvas{position:fixed;inset:0;width:100%;height:100%}#entry{position:fixed;inset:0;display:grid;place-content:center;text-align:center;background:radial-gradient(ellipse at center,#16243b70,transparent 70%);padding:24px}h1{font:italic 42px Georgia,serif;margin:20px 0;letter-spacing:3px}small{letter-spacing:4px;color:#d5c6aa}button{font:inherit;color:#f8e7c7;border:1px solid #b9a585;border-radius:40px;background:#16223cbb;padding:13px 24px;cursor:pointer}#symbol{font-size:78px;color:#f2d29a;text-shadow:0 0 38px #ecb873;margin:28px}#status{position:fixed;left:12px;top:max(15px,env(safe-area-inset-top));font-size:11px;color:#d9e8ff;background:#101a2ac9;border-radius:12px;padding:8px 12px;display:none;max-width:66vw}#video{position:fixed;right:12px;top:max(15px,env(safe-area-inset-top));width:85px;border:1px solid #d9e8ff55;border-radius:12px;transform:scaleX(-1);display:none;object-fit:cover}#bottom{position:fixed;bottom:max(22px,env(safe-area-inset-bottom));left:0;right:0;text-align:center;pointer-events:none;display:none;padding:12px}#bottom strong{font:italic 30px Georgia,serif;text-shadow:0 0 20px #accbff}#bottom p{font-size:11px;color:#aebdd4;line-height:1.7}#stop{position:fixed;right:12px;bottom:max(12px,env(safe-area-inset-bottom));display:none;font-size:10px;padding:8px 12px}#gift{position:fixed;inset:0;display:none;place-content:center;text-align:center;background:#030612d9;pointer-events:none}#gift b{font-size:65px;color:#f2ce8d}#gift p{font-size:13px;color:#d6e4f4}
 #motionBtn{position:fixed;bottom:max(12px,env(safe-area-inset-bottom));left:12px;display:none;font-size:10px;padding:8px 12px;z-index:5}#motionInfo{position:fixed;left:12px;bottom:calc(max(12px,env(safe-area-inset-bottom)) + 36px);font-size:10px;color:#d7e6f9;max-width:65vw;pointer-events:none}#bottom{bottom:calc(max(22px,env(safe-area-inset-bottom)) + 25px)}
-</style></head><body><canvas id="c"></canvas><video id="video" playsinline muted autoplay></video><div id="status" role="status"></div><div id="entry"><small>CHRISTMAS · 2026  /  V4</small><h1>星河之礼</h1><div>一个等待被点亮的冬日世界</div><div id="symbol">✧</div><button id="start">开启礼物与摄像头</button><p style="font-size:11px;color:#aebbd0;line-height:1.8">仅在本机识别手势，不录制、不上传摄像头画面。<br>请允许前置摄像头权限。</p></div><div id="bottom"><strong>Merry Christmas</strong><p>倾斜手机：观察世界 · 轻晃：雪花飞舞<br>手掌移动 / 握拳 / 捏合</p></div><button id="stop">关闭摄像头</button><button id="motionBtn" aria-pressed="false">开启手机体感</button><div id="motionInfo" role="status"></div><div id="gift"><b>✧</b><h1>冬日礼物</h1><p>照片预留位置 · 握拳关闭</p></div>
+#c{touch-action:none;user-select:none;-webkit-user-select:none}#cameraBtn{position:fixed;right:12px;bottom:max(12px,env(safe-area-inset-bottom));display:none;font-size:11px;padding:9px 12px;z-index:5}#motionBtn{font-size:11px;padding:9px 12px}#gift{pointer-events:auto;z-index:8;padding:24px}#gift button{margin:18px auto 0;display:block}#status:empty{display:none!important}#bottom p{max-width:90vw;margin:8px auto 0}#bottom{bottom:calc(max(22px,env(safe-area-inset-bottom)) + 30px)}#touchHint{position:fixed;top:max(16px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);padding:8px 14px;color:#f5e7c8;background:#10192ccc;border:1px solid #d1c19b33;border-radius:20px;font-size:11px;opacity:0;transition:opacity .25s;pointer-events:none;z-index:6;white-space:nowrap}
+</style></head><body><canvas id="c"></canvas><video id="video" playsinline muted autoplay></video><div id="status" role="status"></div><div id="entry"><small>CHRISTMAS · 2026  /  V5</small><h1>星河之礼</h1><div>一个等待被点亮的冬日世界</div><div id="symbol">✧</div><button id="start">开启冬日世界</button><p style="font-size:11px;color:#aebbd0;line-height:1.8">触屏即可探索，摄像头和手机体感可选开启。<br>无需授权也能进入。</p></div><div id="bottom"><strong>Merry Christmas</strong><p>滑动环游 · 双指缩放 · 点击礼物<br>长按释放星尘 · 可选体感与隔空手势</p></div><button id="cameraBtn" aria-pressed="false">开启手势</button><div id="touchHint" role="status"></div><button id="motionBtn" aria-pressed="false">开启手机体感</button><div id="motionInfo" role="status"></div><div id="gift"><b>✧</b><h1>冬日礼物</h1><p>照片预留位置</p><button id="closeGift">收好礼物</button></div>
 <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands@0.4.1675469240/hands.js" crossorigin="anonymous"></script><script>
 'use strict';
 const $=id=>document.getElementById(id),c=$('c'),g=c.getContext('2d'),v=$('video'),st=$('status'),T=Math.PI*2,R=(a,b)=>a+Math.random()*(b-a),C=(x,a,b)=>Math.max(a,Math.min(b,x)),E=x=>{x=C(x,0,1);return x*x*(3-2*x)};
@@ -114,9 +115,42 @@ motionBtn.onclick=async()=>{
 };
 addEventListener('pagehide',disableMotion);
 
+
+let touchYaw=0,touchPitch=0,touchGoalYaw=0,touchGoalPitch=0,touchBurstUntil=0,touchActiveUntil=0,holdTimer=0,touchToastTimer=0,multiTouch=false,movedTouch=false,heldTouch=false,initialPinch=0,initialZoom=1,firstPoint=null;
+const touches=new Map(),touchHint=$('touchHint');
+function touchToast(msg){touchHint.textContent=msg;touchHint.style.opacity=1;clearTimeout(touchToastTimer);touchToastTimer=setTimeout(()=>touchHint.style.opacity=0,1500)}
+function closeGift(){giftOpen=false;$('gift').style.display='none';touchActiveUntil=performance.now()+1200}
+function openGift(item){if(!item||giftOpen)return;giftOpen=true;$('gift').querySelector('h1').textContent='冬日礼物 0'+(item.i+1);$('gift').style.display='grid';touchActiveUntil=performance.now()+1200}
+$('closeGift').onclick=closeGift;
+function scenePoint(ev){const b=c.getBoundingClientRect();return{x:(ev.clientX-b.left)*W/b.width,y:(ev.clientY-b.top)*H/b.height}}
+function nearestGift(p){let best=null,d=Infinity;for(const item of hit){const q=Math.hypot(item.x-p.x,item.y-p.y);if(q<d){d=q;best=item}}return d<Math.max(25,Math.min(W,H)*.065)?best:null}
+function endHold(){clearTimeout(holdTimer);holdTimer=0}
+function pinchDist(){const a=[...touches.values()];return a.length>=2?Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y):0}
+c.addEventListener('pointerdown',ev=>{
+ if(!started||giftOpen||(ev.pointerType==='mouse'&&ev.button!==0))return;
+ ev.preventDefault();const p=scenePoint(ev);touchActiveUntil=performance.now()+1200;touches.set(ev.pointerId,p);try{c.setPointerCapture(ev.pointerId)}catch(_){}
+ if(touches.size===1){movedTouch=heldTouch=multiTouch=false;firstPoint=p;endHold();holdTimer=setTimeout(()=>{if(touches.size===1&&!movedTouch&&!giftOpen&&performance.now()-startAt>11700){heldTouch=true;spreadGoal=1-spreadGoal;touchToast(spreadGoal?'星尘展开':'星光重新聚合')}},600)}
+ else{endHold();multiTouch=movedTouch=true;initialPinch=pinchDist();initialZoom=zoomGoal}
+},{passive:false});
+c.addEventListener('pointermove',ev=>{
+ const previous=touches.get(ev.pointerId);if(!previous)return;ev.preventDefault();const p=scenePoint(ev);touches.set(ev.pointerId,p);touchActiveUntil=performance.now()+1200;
+ if(touches.size>=2){endHold();multiTouch=movedTouch=true;zoomGoal=C(initialZoom*pinchDist()/Math.max(1,initialPinch),.68,1.6);return}
+ if(multiTouch)return;
+ if(firstPoint&&Math.hypot(p.x-firstPoint.x,p.y-firstPoint.y)>7){movedTouch=true;endHold()}
+ if(movedTouch&&!heldTouch){touchGoalYaw+=(p.x-previous.x)*.009;touchGoalPitch=C(touchGoalPitch+(p.y-previous.y)*.004,-.43,.43)}
+},{passive:false});
+c.addEventListener('pointerup',ev=>{
+ if(!touches.has(ev.pointerId))return;const p=scenePoint(ev);endHold();touches.delete(ev.pointerId);touchActiveUntil=performance.now()+1200;
+ if(touches.size===0&&!movedTouch&&!heldTouch&&!multiTouch&&performance.now()-startAt>11700){const item=nearestGift(p);if(item)openGift(item);else{touchBurstUntil=performance.now()+1500;touchToast('星雪飞舞 ✧')}}
+ if(touches.size===0){firstPoint=null;movedTouch=heldTouch=multiTouch=false}
+});
+c.addEventListener('pointercancel',()=>{endHold();touches.clear();firstPoint=null;movedTouch=heldTouch=multiTouch=false});
+c.addEventListener('contextmenu',ev=>ev.preventDefault());
+c.addEventListener('wheel',ev=>{if(!started||giftOpen)return;ev.preventDefault();zoomGoal=C(zoomGoal-ev.deltaY*.001,.68,1.6);touchActiveUntil=performance.now()+1200},{passive:false});
+
 function draw(now){
 const dt=Math.min(.05,(now-lastFrame)/1000||.016);lastFrame=now;const t=now/1000,e=started?(now-startAt)/1000:0,env=E((e-3.8)/3.2),build=E((e-5)/5.2),complete=E((e-10.2)/1.5);
-spread+=(spreadGoal-spread)*Math.min(1,dt*4);angle+=dt*.19;if(now-lastHand<400){angle+=(turn-angle)*dt*2.6}else{turn=angle;pitchGoal=0;cursor=null}pitch+=(pitchGoal-pitch)*dt*4;zoom+=(zoomGoal-zoom)*dt*4;motionYaw+=(motionTargetYaw-motionYaw)*Math.min(1,dt*5);motionPitch+=(motionTargetPitch-motionPitch)*Math.min(1,dt*5);viewAngle=angle+motionYaw;viewPitch=pitch+motionPitch;const gust=C((shakeUntil-now)/1900,0,1);
+spread+=(spreadGoal-spread)*Math.min(1,dt*4);angle+=dt*.19;if(now-lastHand<400){angle+=(turn-angle)*dt*2.6}else{turn=angle;pitchGoal=0;cursor=null}pitch+=(pitchGoal-pitch)*dt*4;zoom+=(zoomGoal-zoom)*dt*4;motionYaw+=(motionTargetYaw-motionYaw)*Math.min(1,dt*5);motionPitch+=(motionTargetPitch-motionPitch)*Math.min(1,dt*5);touchYaw+=(touchGoalYaw-touchYaw)*Math.min(1,dt*9);touchPitch+=(touchGoalPitch-touchPitch)*Math.min(1,dt*9);viewAngle=angle+motionYaw+touchYaw;viewPitch=C(pitch+motionPitch+touchPitch,-.7,.7);const gust=Math.max(C((shakeUntil-now)/1900,0,1),C((touchBurstUntil-now)/1500,0,1));
 g.globalCompositeOperation='source-over';g.fillStyle='#02040c';g.fillRect(0,0,W,H);
 const sky=started?E((e-1.5)/2.7):.75;
 if(env>0){let bg=g.createLinearGradient(0,0,0,H);bg.addColorStop(0,'#02040e');bg.addColorStop(.58,'#0b1a31');bg.addColorStop(1,'#071321');g.globalAlpha=env;g.fillStyle=bg;g.fillRect(0,0,W,H);g.globalAlpha=1;
@@ -156,7 +190,7 @@ requestAnimationFrame(draw);
 const distance=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y,a.z-b.z);
 let previousPalm=null,fistLatch=false;
 function onResults(results){
-if(!tracking)return;
+if(!tracking||touches.size||performance.now()<touchActiveUntil){previousPalm=null;cursor=null;return}
 const hands=results.multiHandLandmarks||[];
 if(!hands.length){stableCount=0;stable='';pinched=false;fistLatch=false;previousPalm=null;cursor=null;st.textContent='请将一只手放入镜头';return}
 lastHand=performance.now();const h=hands[0],base=Math.max(.03,distance(h[0],h[9]));
@@ -169,15 +203,29 @@ if(kind!=='fist'){cursor=cursor?{x:cursor.x+(palm.x*W-cursor.x)*.35,y:cursor.y+(
 else cursor=null;
 if(kind==='palm'&&!giftOpen){if(previousPalm){turn=angle+C((palm.x-previousPalm.x)*17,-.38,.38);pitchGoal=C(pitchGoal+(palm.y-previousPalm.y)*1.7,-.35,.35)}else turn=angle;previousPalm=palm}else{previousPalm=null;turn=angle}
 if(stableCount>=3&&performance.now()-startAt>11700){
-if(kind==='fist'&&!fistLatch){fistLatch=true;if(giftOpen){giftOpen=false;$('gift').style.display='none'}else spreadGoal=1-spreadGoal}
-if(kind==='pinch'&&!pinched&&!giftOpen&&hit.length){pinched=true;let item=hit.reduce((best,p)=>Math.hypot(p.x-palm.x*W,p.y-palm.y*H)<Math.hypot(best.x-palm.x*W,best.y-palm.y*H)?p:best,hit[0]);giftOpen=true;$('gift').style.display='grid';$('gift').querySelector('h1').textContent='冬日礼物 0'+(item.i+1)}
+if(kind==='fist'&&!fistLatch){fistLatch=true;if(giftOpen){closeGift()}else spreadGoal=1-spreadGoal}
+if(kind==='pinch'&&!pinched&&!giftOpen&&hit.length){pinched=true;let item=hit.reduce((best,p)=>Math.hypot(p.x-palm.x*W,p.y-palm.y*H)<Math.hypot(best.x-palm.x*W,best.y-palm.y*H)?p:best,hit[0]);openGift(item)}
 if(kind==='palm'){fistLatch=false;pinched=false}
 }
 st.textContent=giftOpen?'握拳 · 收起礼物':kind==='fist'?'握拳 · 切换星河':kind==='pinch'?'捏合 · 开启礼物':'移动手掌 · 环游冬夜';
 }
-async function loop(t){if(!tracking)return;if(!busy&&v.readyState>=2&&t-lastProcess>65){lastProcess=t;busy=true;try{await tracker.send({image:v})}catch(err){st.textContent='手势模型运行失败：'+err.message;tracking=false;stopCamera();return}finally{busy=false}}requestAnimationFrame(loop)}
-function stopCamera(){tracking=false;if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;v.srcObject=null;v.style.display='none';$('stop').style.display='none';cursor=null}
-$('stop').onclick=()=>{stopCamera();st.textContent='摄像头已关闭，世界继续运行'};
-$('start').onclick=async()=>{if(started)return;started=true;startAt=performance.now();$('entry').style.display='none';motionBtn.style.display='block';st.style.display='block';st.textContent='正在申请摄像头权限…';try{if(!navigator.mediaDevices?.getUserMedia)throw Error('当前浏览器无法访问摄像头，请用 HTTPS Safari 打开');stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user',width:{ideal:480},height:{ideal:360}},audio:false});v.srcObject=stream;v.style.display='block';$('stop').style.display='block';await v.play();if(typeof Hands==='undefined')throw Error('手势模型加载失败，请检查网络');st.textContent='正在加载手势模型…';tracker=new Hands({locateFile:f=>'https://cdn.jsdelivr.net/npm/@mediapipe/hands@0.4.1675469240/'+f});tracker.setOptions({maxNumHands:1,modelComplexity:0,minDetectionConfidence:.6,minTrackingConfidence:.6});tracker.onResults(onResults);tracking=true;requestAnimationFrame(loop)}catch(err){stopCamera();st.textContent='摄像头不可用：'+err.message+'。请检查 Safari 权限或刷新重试。'}};
-addEventListener('pagehide',stopCamera);document.addEventListener('visibilitychange',()=>{if(document.hidden&&motionEnabled)disableMotion();if(document.hidden&&tracking){stopCamera();st.textContent='摄像头已关闭，刷新页面可重新开启'}});
+async function loop(t){if(!tracking)return;if(!busy&&v.readyState>=2&&t-lastProcess>65){lastProcess=t;busy=true;try{await tracker.send({image:v})}catch(err){tracking=false;stopCamera();st.textContent='手势模型运行失败，可继续使用触屏。';return}finally{busy=false}}requestAnimationFrame(loop)}
+let cameraBusy=false,cameraEpoch=0;
+const cameraBtn=$('cameraBtn');
+function stopCamera(){cameraEpoch++;tracking=false;cameraBusy=false;if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;v.srcObject=null;v.style.display='none';cameraBtn.textContent='开启手势';cameraBtn.setAttribute('aria-pressed','false');cursor=null;previousPalm=null;st.textContent='';}
+async function startCamera(){
+ if(cameraBusy||tracking)return;cameraBusy=true;let epoch=++cameraEpoch;cameraBtn.textContent='正在开启…';st.style.display='block';st.textContent='正在申请摄像头权限…';
+ try{if(!navigator.mediaDevices?.getUserMedia)throw Error('当前浏览器无法访问摄像头，请用 HTTPS Safari 打开');
+ const current=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user',width:{ideal:480},height:{ideal:360}},audio:false});
+ if(epoch!==cameraEpoch){current.getTracks().forEach(t=>t.stop());return}
+ stream=current;v.srcObject=stream;v.style.display='block';await v.play();if(epoch!==cameraEpoch)return;
+ if(typeof Hands==='undefined')throw Error('手势模型加载失败，请检查网络');
+ st.textContent='正在加载手势模型…';
+ if(!tracker){tracker=new Hands({locateFile:f=>'https://cdn.jsdelivr.net/npm/@mediapipe/hands@0.4.1675469240/'+f});tracker.setOptions({maxNumHands:1,modelComplexity:0,minDetectionConfidence:.6,minTrackingConfidence:.6});tracker.onResults(onResults)}
+ stableCount=0;stable='';pinched=false;fistLatch=false;previousPalm=null;tracking=true;cameraBtn.textContent='关闭手势';cameraBtn.setAttribute('aria-pressed','true');requestAnimationFrame(loop);
+ }catch(err){if(epoch===cameraEpoch){stopCamera();st.textContent='摄像头不可用，请使用触屏或在 Safari 中重试。'}}finally{if(epoch===cameraEpoch)cameraBusy=false}
+}
+cameraBtn.onclick=()=>{if(tracking||cameraBusy)stopCamera();else startCamera()};
+$('start').onclick=()=>{if(started)return;started=true;startAt=performance.now();$('entry').style.display='none';motionBtn.style.display='block';cameraBtn.style.display='block';};
+addEventListener('pagehide',stopCamera);document.addEventListener('visibilitychange',()=>{if(document.hidden&&motionEnabled)disableMotion();if(document.hidden&&(tracking||cameraBusy)){stopCamera();st.textContent='摄像头已关闭，刷新页面可重新开启'}});
 </script></body></html>
