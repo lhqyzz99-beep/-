@@ -1,7 +1,8 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>星河之礼 · 冬日村落 V3</title><style>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>星河之礼 · 冬日村落 V4 · 体感</title><style>
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#030612;color:#f4e8d3;font-family:system-ui,-apple-system,sans-serif}canvas{position:fixed;inset:0;width:100%;height:100%}#entry{position:fixed;inset:0;display:grid;place-content:center;text-align:center;background:radial-gradient(ellipse at center,#16243b70,transparent 70%);padding:24px}h1{font:italic 42px Georgia,serif;margin:20px 0;letter-spacing:3px}small{letter-spacing:4px;color:#d5c6aa}button{font:inherit;color:#f8e7c7;border:1px solid #b9a585;border-radius:40px;background:#16223cbb;padding:13px 24px;cursor:pointer}#symbol{font-size:78px;color:#f2d29a;text-shadow:0 0 38px #ecb873;margin:28px}#status{position:fixed;left:12px;top:max(15px,env(safe-area-inset-top));font-size:11px;color:#d9e8ff;background:#101a2ac9;border-radius:12px;padding:8px 12px;display:none;max-width:66vw}#video{position:fixed;right:12px;top:max(15px,env(safe-area-inset-top));width:85px;border:1px solid #d9e8ff55;border-radius:12px;transform:scaleX(-1);display:none;object-fit:cover}#bottom{position:fixed;bottom:max(22px,env(safe-area-inset-bottom));left:0;right:0;text-align:center;pointer-events:none;display:none;padding:12px}#bottom strong{font:italic 30px Georgia,serif;text-shadow:0 0 20px #accbff}#bottom p{font-size:11px;color:#aebdd4;line-height:1.7}#stop{position:fixed;right:12px;bottom:max(12px,env(safe-area-inset-bottom));display:none;font-size:10px;padding:8px 12px}#gift{position:fixed;inset:0;display:none;place-content:center;text-align:center;background:#030612d9;pointer-events:none}#gift b{font-size:65px;color:#f2ce8d}#gift p{font-size:13px;color:#d6e4f4}
-</style></head><body><canvas id="c"></canvas><video id="video" playsinline muted autoplay></video><div id="status" role="status"></div><div id="entry"><small>CHRISTMAS · 2026  /  V3</small><h1>星河之礼</h1><div>一个等待被点亮的冬日世界</div><div id="symbol">✧</div><button id="start">开启礼物与摄像头</button><p style="font-size:11px;color:#aebbd0;line-height:1.8">仅在本机识别手势，不录制、不上传摄像头画面。<br>请允许前置摄像头权限。</p></div><div id="bottom"><strong>Merry Christmas</strong><p>移动手掌：环游 · 握拳：展开 / 聚合<br>捏合：开启礼物</p></div><button id="stop">关闭摄像头</button><div id="gift"><b>✧</b><h1>冬日礼物</h1><p>照片预留位置 · 握拳关闭</p></div>
+#motionBtn{position:fixed;bottom:max(12px,env(safe-area-inset-bottom));left:12px;display:none;font-size:10px;padding:8px 12px;z-index:5}#motionInfo{position:fixed;left:12px;bottom:calc(max(12px,env(safe-area-inset-bottom)) + 36px);font-size:10px;color:#d7e6f9;max-width:65vw;pointer-events:none}#bottom{bottom:calc(max(22px,env(safe-area-inset-bottom)) + 25px)}
+</style></head><body><canvas id="c"></canvas><video id="video" playsinline muted autoplay></video><div id="status" role="status"></div><div id="entry"><small>CHRISTMAS · 2026  /  V4</small><h1>星河之礼</h1><div>一个等待被点亮的冬日世界</div><div id="symbol">✧</div><button id="start">开启礼物与摄像头</button><p style="font-size:11px;color:#aebbd0;line-height:1.8">仅在本机识别手势，不录制、不上传摄像头画面。<br>请允许前置摄像头权限。</p></div><div id="bottom"><strong>Merry Christmas</strong><p>倾斜手机：观察世界 · 轻晃：雪花飞舞<br>手掌移动 / 握拳 / 捏合</p></div><button id="stop">关闭摄像头</button><button id="motionBtn" aria-pressed="false">开启手机体感</button><div id="motionInfo" role="status"></div><div id="gift"><b>✧</b><h1>冬日礼物</h1><p>照片预留位置 · 握拳关闭</p></div>
 <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands@0.4.1675469240/hands.js" crossorigin="anonymous"></script><script>
 'use strict';
 const $=id=>document.getElementById(id),c=$('c'),g=c.getContext('2d'),v=$('video'),st=$('status'),T=Math.PI*2,R=(a,b)=>a+Math.random()*(b-a),C=(x,a,b)=>Math.max(a,Math.min(b,x)),E=x=>{x=C(x,0,1);return x*x*(3-2*x)};
@@ -42,7 +43,7 @@ for(let j=0;j<4;j++){let h=(.9-j*.16)*(1+.12*Math.sin(t*9+j)),a=Math.sin(t*5+j*2
 for(const p of sparks){let u=(p.p+t*.52)%1;g.fillStyle='rgba(255,210,133,'+(.85*(1-u))+')';g.beginPath();g.arc(p.x*u*.5+Math.sin(u*7+t)*.11,-.4-u*1.8,.026*p.s,0,T);g.fill()}g.restore()}
 function village(t,env){
 if(env<=0)return;g.save();g.globalAlpha=env;g.globalCompositeOperation='source-over';
-let scale=Math.min(W,H),pan=Math.sin(angle)*W*.065,vertical=Math.sin(pitch)*H*.025;
+let scale=Math.min(W,H),pan=Math.sin(viewAngle)*W*.065,vertical=Math.sin(viewPitch)*H*.025;
 for(const p of forest){let x=p.x*W+pan*(.35+p.depth*.8),y=H*(.69+p.depth*.068)+vertical;pine(x,y,scale*(.038+p.depth*.068)*p.h,p.depth)}
 // Snow-covered terrain with subtle reflected light.
 let ground=g.createLinearGradient(0,H*.73,0,H);ground.addColorStop(0,'#577f991c');ground.addColorStop(.58,'#25495b80');ground.addColorStop(1,'#0a1929');g.fillStyle=ground;g.fillRect(0,H*.73,W,H*.27);
@@ -55,7 +56,7 @@ g.fillStyle='#ffc66a13';g.beginPath();g.ellipse(cx,cy+cs*.06,cs*1.8,cs*.30,0,0,T
 g.restore()}
 function flyingSanta(e,t,env){
 if(e<12)return;let p=((e-12)%29);if(p<3||p>13)return;
-let u=(p-3)/10,sc=Math.min(W,H)*.0017,x=-150*sc+u*(W+300*sc),y=H*.20-Math.sin(u*Math.PI)*H*.045+Math.sin(pitch)*H*.02;
+let u=(p-3)/10,sc=Math.min(W,H)*.0017,x=-150*sc+u*(W+300*sc),y=H*.20-Math.sin(u*Math.PI)*H*.045+Math.sin(viewPitch)*H*.02;
 g.save();g.globalAlpha=env*Math.min(1,u*8,(1-u)*8);g.translate(x,y);g.scale(sc,sc);
 for(let j=0;j<44;j++){g.fillStyle='rgba(255,219,142,'+(.5*(1-j/44))+')';g.fillRect(-100-j*4,Math.sin(j*.32+t)*5,1.6,1.6)}
 // Sleigh follows two reindeer; use actual antlers, harnesses and animated legs.
@@ -63,9 +64,59 @@ g.strokeStyle='#e9c98e';g.lineWidth=1.4;g.beginPath();g.moveTo(-42,0);g.quadrati
 for(let j=0;j<2;j++){let dx=19+j*48;g.save();g.translate(dx,-5+j*2);g.strokeStyle='#e6ca9a';g.fillStyle='#bd9468';g.lineWidth=1.5;g.beginPath();g.ellipse(0,0,11,5,-.15,0,T);g.fill();g.stroke();pathFill('#d3ae80',[[5,-2],[10,-10],[16,-10],[18,-7],[12,-5],[9,1]]);g.beginPath();g.moveTo(12,-10);g.lineTo(9,-17);g.lineTo(5,-20);g.moveTo(12,-10);g.lineTo(16,-18);g.lineTo(20,-20);g.moveTo(9,-17);g.lineTo(11,-21);g.stroke();g.beginPath();for(let k=0;k<4;k++){let xx=-7+k*4,step=Math.sin(t*11+j+k*1.7)*6;g.moveTo(xx,2);g.lineTo(xx+step,8);g.lineTo(xx+step+4,10)}g.stroke();g.fillStyle='#fbe2a4';g.fillRect(15,-9,1.7,1.5);g.restore()}
 g.save();g.translate(-55,1);pathFill('#b93442',[[-26,-4],[-23,9],[22,9],[31,-3],[14,2],[-16,2],[-15,-5]]);g.strokeStyle='#f3d49a';g.lineWidth=2.2;g.beginPath();g.moveTo(-30,13);g.quadraticCurveTo(0,21,31,10);g.moveTo(-17,9);g.lineTo(-19,15);g.moveTo(17,9);g.lineTo(19,14);g.stroke();g.fillStyle='#c63c46';g.beginPath();g.ellipse(-4,-8,9,12,.15,0,T);g.fill();g.fillStyle='#e9c5a5';g.beginPath();g.arc(0,-23,5,0,T);g.fill();g.fillStyle='#fff1d6';g.beginPath();g.ellipse(2,-20,5,4,0,0,T);g.fill();pathFill('#c83b46',[[-7,-27],[8,-27],[-4,-37]]);g.fillStyle='#fff0de';g.fillRect(-7,-28,15,2);g.beginPath();g.arc(-4,-37,2.1,0,T);g.fill();g.strokeStyle='#debd88';g.beginPath();g.moveTo(5,-11);g.lineTo(25,-1);g.stroke();g.fillStyle='#7b694d';g.beginPath();g.ellipse(-20,-8,8,10,-.2,0,T);g.fill();g.restore();g.restore()}
 
+
+let motionEnabled=false,motionBusy=false,motionBase=null,motionYaw=0,motionPitch=0,motionTargetYaw=0,motionTargetPitch=0,viewAngle=0,viewPitch=0,shakeUntil=0,lastShake=0,gravity=null,hasOrientation=false,hasMotion=false,motionTimer=0;
+const motionBtn=$('motionBtn'),motionInfo=$('motionInfo');
+const angleDelta=(a,b)=>((a-b+540)%360)-180;
+function orientDevice(ev){
+ if(!motionEnabled||ev.beta==null||ev.gamma==null||!Number.isFinite(ev.beta)||!Number.isFinite(ev.gamma))return;
+ hasOrientation=true;
+ if(!motionBase){motionBase={b:ev.beta,g:ev.gamma};motionInfo.textContent='体感已开启 · 轻轻倾斜手机';}
+ let x=angleDelta(ev.gamma,motionBase.g),y=angleDelta(ev.beta,motionBase.b);
+ // Portrait is the primary layout; compensate landscape when supported.
+ let rot=screen.orientation?.angle??window.orientation??0;
+ if(rot===90||rot===-270){let q=x;x=-y;y=q}else if(rot===-90||rot===270){let q=x;x=y;y=-q}else if(Math.abs(rot)===180){x=-x;y=-y}
+ motionTargetYaw=C(x/35,-1,1)*.65;
+ motionTargetPitch=C(y/40,-1,1)*.27;
+}
+function senseMotion(ev){
+ if(!motionEnabled)return;
+ let a=ev.acceleration, mag=0;
+ if(a&&[a.x,a.y,a.z].every(Number.isFinite)){hasMotion=true;mag=Math.hypot(a.x,a.y,a.z)}
+ else{a=ev.accelerationIncludingGravity;if(!a||![a.x,a.y,a.z].every(Number.isFinite))return;hasMotion=true;
+ if(!gravity){gravity={x:a.x,y:a.y,z:a.z};return}
+ let dx=a.x-gravity.x,dy=a.y-gravity.y,dz=a.z-gravity.z;mag=Math.hypot(dx,dy,dz);gravity.x+=dx*.12;gravity.y+=dy*.12;gravity.z+=dz*.12}
+ let now=performance.now();if(started&&now-startAt>11700&&mag>4.8&&now-lastShake>2400){lastShake=now;shakeUntil=now+1900;motionInfo.textContent='星雪被唤醒了 ✧'}
+}
+function disableMotion(){
+ motionEnabled=false;motionBase=null;motionTargetYaw=motionTargetPitch=0;gravity=null;shakeUntil=0;
+ clearTimeout(motionTimer);window.removeEventListener('deviceorientation',orientDevice);window.removeEventListener('devicemotion',senseMotion);
+ motionBtn.textContent='开启手机体感';motionBtn.setAttribute('aria-pressed','false');motionInfo.textContent='体感已关闭';
+}
+motionBtn.onclick=async()=>{
+ if(motionEnabled){disableMotion();return}if(motionBusy)return;motionBusy=true;
+ try{
+  if(!window.isSecureContext)throw Error('请用 HTTPS Safari 打开');
+  const O=window.DeviceOrientationEvent,M=window.DeviceMotionEvent;
+  if(!O&&!M)throw Error('此浏览器未提供手机传感器');
+  // Start both permission requests directly inside the user activation.
+  const ask=K=>K?typeof K.requestPermission==='function'?K.requestPermission() : Promise.resolve('granted'):Promise.resolve('unsupported');
+  const requests=[O,M].map(K=>{try{return ask(K)}catch(e){return Promise.reject(e)}});
+  const [o,m]=await Promise.allSettled(requests);
+  const ok=z=>z.status==='fulfilled'&&z.value==='granted';
+  if(!ok(o)&&!ok(m))throw Error('未获得运动与方向权限');
+  motionEnabled=true;motionBase=null;gravity=null;hasOrientation=hasMotion=false;
+  if(ok(o))window.addEventListener('deviceorientation',orientDevice);
+  if(ok(m))window.addEventListener('devicemotion',senseMotion);
+  motionBtn.textContent='关闭手机体感';motionBtn.setAttribute('aria-pressed','true');motionInfo.textContent='等待传感器数据…';
+  motionTimer=setTimeout(()=>{if(motionEnabled&&!hasOrientation&&!hasMotion)motionInfo.textContent='尚未收到体感数据，请尝试用 Safari 打开';else if(motionEnabled&&!hasOrientation)motionInfo.textContent='轻晃可触发雪花，当前未收到方向数据'},2500);
+ }catch(err){motionInfo.textContent=String(err.message||err)+'，动画仍可观看。'}finally{motionBusy=false}
+};
+addEventListener('pagehide',disableMotion);
+
 function draw(now){
 const dt=Math.min(.05,(now-lastFrame)/1000||.016);lastFrame=now;const t=now/1000,e=started?(now-startAt)/1000:0,env=E((e-3.8)/3.2),build=E((e-5)/5.2),complete=E((e-10.2)/1.5);
-spread+=(spreadGoal-spread)*Math.min(1,dt*4);angle+=dt*.19;if(now-lastHand<400){angle+=(turn-angle)*dt*2.6}else{turn=angle;pitchGoal=0;cursor=null}pitch+=(pitchGoal-pitch)*dt*4;zoom+=(zoomGoal-zoom)*dt*4;
+spread+=(spreadGoal-spread)*Math.min(1,dt*4);angle+=dt*.19;if(now-lastHand<400){angle+=(turn-angle)*dt*2.6}else{turn=angle;pitchGoal=0;cursor=null}pitch+=(pitchGoal-pitch)*dt*4;zoom+=(zoomGoal-zoom)*dt*4;motionYaw+=(motionTargetYaw-motionYaw)*Math.min(1,dt*5);motionPitch+=(motionTargetPitch-motionPitch)*Math.min(1,dt*5);viewAngle=angle+motionYaw;viewPitch=pitch+motionPitch;const gust=C((shakeUntil-now)/1900,0,1);
 g.globalCompositeOperation='source-over';g.fillStyle='#02040c';g.fillRect(0,0,W,H);
 const sky=started?E((e-1.5)/2.7):.75;
 if(env>0){let bg=g.createLinearGradient(0,0,0,H);bg.addColorStop(0,'#02040e');bg.addColorStop(.58,'#0b1a31');bg.addColorStop(1,'#071321');g.globalAlpha=env;g.fillStyle=bg;g.fillRect(0,0,W,H);g.globalAlpha=1;
@@ -79,7 +130,7 @@ for(const s of stars){const alpha=sky*(.22+.45*(.5+.5*Math.sin(t*.9+s.p)));g.fil
 if(started&&e>.45&&e<5.4){const u=E((e-1.45)/3.7),cx=W/2,cy=H*.45,pulse=E((e-.45)/1.4)*(1-E((e-3.6)/1.8));starflare(cx,cy,10+18*pulse,pulse);for(const p of bursts){const r=u*Math.max(W,H)*p.r,x=cx+Math.cos(p.a)*r,y=cy+Math.sin(p.a)*r*.7;g.strokeStyle='rgba(207,229,255,'+(.54*Math.sin(Math.PI*u))+')';g.beginPath();g.moveTo(x,y);g.lineTo(cx+Math.cos(p.a)*r*.85,cy+Math.sin(p.a)*r*.7*.85);g.stroke();if(p.s>1.4)sprite(x,y,9,2,Math.sin(Math.PI*u)*.8)}
 for(let j=0;j<4;j++){g.strokeStyle='rgba(209,220,255,'+(.5*pulse)+')';g.lineWidth=j===0?2:.7;g.beginPath();g.ellipse(cx,cy,(.08+u*.62+j*.035)*W,Math.max(2,(.04+u*.12+j*.014)*H),Math.sin(e*.7)*.5,0,T);g.stroke()}}
 if(e>3.8){
-const landscape=W>H,fit=Math.min(W*(landscape?.19:.255),H*.175),push=1+.18*Math.sin(Math.PI*E((e-6.5)/4.4)),S=fit*zoom*push,cx=W/2,cy=H*(landscape?.45:.45),ca=Math.cos(angle),sa=Math.sin(angle),cp=Math.cos(pitch),sp=Math.sin(pitch);
+const landscape=W>H,fit=Math.min(W*(landscape?.19:.255),H*.175),push=1+.18*Math.sin(Math.PI*E((e-6.5)/4.4)),S=fit*zoom*push,cx=W/2,cy=H*(landscape?.45:.45),ca=Math.cos(viewAngle),sa=Math.sin(viewAngle),cp=Math.cos(viewPitch),sp=Math.sin(viewPitch);
 function P(x,y,z){let X=x*ca-z*sa,Z=x*sa+z*ca,Y=y*cp-Z*sp;Z=y*sp+Z*cp;let k=6/(6+Z*.65);return[cx+X*S*k,cy+Y*S*k,k]}
 function radius(u){return u*1.45*(.72+.28*Math.pow(.5+.5*Math.cos(u*43),2))}
 for(let j=0;j<5;j++){let r=1.48+j*.25;g.strokeStyle='rgba(149,198,242,'+env*(.16-j*.014)+')';g.lineWidth=.65;g.beginPath();g.ellipse(cx,cy+1.82*S,r*S,(.1+j*.027)*S,0,0,T);g.stroke()}
@@ -96,7 +147,8 @@ const q=P(0,-2.00,0),rr=12*zoom*complete; sprite(q[0],q[1],rr*5,2,.55*complete);
 g.globalCompositeOperation='source-over';gifts.forEach((p,i)=>{let r=p.u*1.43*(1+spread),q=P(Math.cos(p.a)*r,-1.72+p.u*3.44+.025*Math.sin(t+i),Math.sin(p.a)*r),s=7.2*q[2]*zoom*complete;g.save();g.translate(q[0],q[1]);g.rotate(Math.sin(t*.75+i)*.11);let gr=g.createLinearGradient(-s,-s,s,s);gr.addColorStop(0,'#fff2cf');gr.addColorStop(.28,p.col);gr.addColorStop(1,'#26324b');g.fillStyle=gr;g.shadowColor='#f4d9a7';g.shadowBlur=8;g.fillRect(-s,-s,s*2,s*2);g.shadowBlur=0;g.fillStyle='#f8e8c6';g.fillRect(-s*.1,-s,s*.2,s*2);g.fillRect(-s,-s*.12,s*2,s*.23);g.strokeStyle='#fff0c8';g.lineWidth=.9;g.beginPath();g.ellipse(-s*.28,-s*1.13,s*.35,s*.19,-.5,0,T);g.ellipse(s*.28,-s*1.13,s*.35,s*.19,.5,0,T);g.stroke();g.restore();hit.push({x:q[0],y:q[1],i})});$('bottom').style.display='block';
 
 }
-g.globalCompositeOperation='source-over';for(const s of snow){let y=(s.y+t*s.v)%1,x=(s.x*W+Math.sin(t+y*7)*12+W)%W;g.fillStyle='rgba(221,239,255,'+env*.45+')';g.beginPath();g.arc(x,y,s.r,0,T);g.fill();if(s.r>1.5)sprite(x,y,8,0,env*.45)}
+g.globalCompositeOperation='source-over';for(const s of snow){let y=(s.y+t*s.v)%1,x=(s.x*W+Math.sin(t+y*7)*12+gust*Math.sin(t*5+s.y*9)*W*.22+W)%W;g.fillStyle='rgba(221,239,255,'+env*.45+')';g.beginPath();g.arc(x,y,s.r,0,T);g.fill();if(s.r>1.5)sprite(x,y,8,0,env*.45)}
+if(gust>0){g.globalCompositeOperation='lighter';for(let j=0;j<90;j++){const q=j*2.399+t*.7,rr=(1-gust)*Math.min(W,H)*.7+j%7*3;const xx=W*.5+Math.cos(q)*rr,yy=H*.48+Math.sin(q)*rr*.8;sprite(xx,yy,5+j%5,j%4===0?4:0,gust*.75)}g.globalCompositeOperation='source-over';}
 if(cursor){g.globalCompositeOperation='lighter';sprite(cursor.x,cursor.y,33,4,.85);g.strokeStyle='#ffe7b9';g.lineWidth=1;g.beginPath();g.arc(cursor.x,cursor.y,8,0,T);g.stroke();let h=hit.find(p=>Math.hypot(p.x-cursor.x,p.y-cursor.y)<35);if(h){g.beginPath();g.arc(h.x,h.y,21,0,T);g.stroke()}}
 }
 g.globalCompositeOperation='source-over';g.globalAlpha=1;requestAnimationFrame(draw)}
@@ -126,6 +178,6 @@ st.textContent=giftOpen?'握拳 · 收起礼物':kind==='fist'?'握拳 · 切换
 async function loop(t){if(!tracking)return;if(!busy&&v.readyState>=2&&t-lastProcess>65){lastProcess=t;busy=true;try{await tracker.send({image:v})}catch(err){st.textContent='手势模型运行失败：'+err.message;tracking=false;stopCamera();return}finally{busy=false}}requestAnimationFrame(loop)}
 function stopCamera(){tracking=false;if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;v.srcObject=null;v.style.display='none';$('stop').style.display='none';cursor=null}
 $('stop').onclick=()=>{stopCamera();st.textContent='摄像头已关闭，世界继续运行'};
-$('start').onclick=async()=>{if(started)return;started=true;startAt=performance.now();$('entry').style.display='none';st.style.display='block';st.textContent='正在申请摄像头权限…';try{if(!navigator.mediaDevices?.getUserMedia)throw Error('当前浏览器无法访问摄像头，请用 HTTPS Safari 打开');stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user',width:{ideal:480},height:{ideal:360}},audio:false});v.srcObject=stream;v.style.display='block';$('stop').style.display='block';await v.play();if(typeof Hands==='undefined')throw Error('手势模型加载失败，请检查网络');st.textContent='正在加载手势模型…';tracker=new Hands({locateFile:f=>'https://cdn.jsdelivr.net/npm/@mediapipe/hands@0.4.1675469240/'+f});tracker.setOptions({maxNumHands:1,modelComplexity:0,minDetectionConfidence:.6,minTrackingConfidence:.6});tracker.onResults(onResults);tracking=true;requestAnimationFrame(loop)}catch(err){stopCamera();st.textContent='摄像头不可用：'+err.message+'。请检查 Safari 权限或刷新重试。'}};
-addEventListener('pagehide',stopCamera);document.addEventListener('visibilitychange',()=>{if(document.hidden&&tracking){stopCamera();st.textContent='摄像头已关闭，刷新页面可重新开启'}});
+$('start').onclick=async()=>{if(started)return;started=true;startAt=performance.now();$('entry').style.display='none';motionBtn.style.display='block';st.style.display='block';st.textContent='正在申请摄像头权限…';try{if(!navigator.mediaDevices?.getUserMedia)throw Error('当前浏览器无法访问摄像头，请用 HTTPS Safari 打开');stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user',width:{ideal:480},height:{ideal:360}},audio:false});v.srcObject=stream;v.style.display='block';$('stop').style.display='block';await v.play();if(typeof Hands==='undefined')throw Error('手势模型加载失败，请检查网络');st.textContent='正在加载手势模型…';tracker=new Hands({locateFile:f=>'https://cdn.jsdelivr.net/npm/@mediapipe/hands@0.4.1675469240/'+f});tracker.setOptions({maxNumHands:1,modelComplexity:0,minDetectionConfidence:.6,minTrackingConfidence:.6});tracker.onResults(onResults);tracking=true;requestAnimationFrame(loop)}catch(err){stopCamera();st.textContent='摄像头不可用：'+err.message+'。请检查 Safari 权限或刷新重试。'}};
+addEventListener('pagehide',stopCamera);document.addEventListener('visibilitychange',()=>{if(document.hidden&&motionEnabled)disableMotion();if(document.hidden&&tracking){stopCamera();st.textContent='摄像头已关闭，刷新页面可重新开启'}});
 </script></body></html>
